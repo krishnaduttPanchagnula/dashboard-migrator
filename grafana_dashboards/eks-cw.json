@@ -1,0 +1,57 @@
+{
+  "title": "eks-cw",
+  "panels": [
+    {
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "EKS Node CPU",
+      "targets": [
+        {
+          "refId": "A",
+          "region": "ap-south-1",
+          "namespace": "ContainerInsights",
+          "metricName": "node_cpu_utilization",
+          "dimensions": {
+            "ClusterName": "my-eks-cluster"
+          },
+          "statistic": "Average",
+          "period": "60",
+          "matchExact": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "EKS Pod Memory",
+      "targets": [
+        {
+          "refId": "A",
+          "region": "ap-south-1",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_memory_utilization",
+          "dimensions": {
+            "ClusterName": "my-eks-cluster",
+            "Namespace": "default"
+          },
+          "statistic": "Average",
+          "period": "60",
+          "matchExact": true
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 16
+}

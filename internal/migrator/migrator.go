@@ -90,7 +90,7 @@ func MigrateFromFile(ctx context.Context, file string, output string) error {
 
 	outPath := output
 	if outPath == "" {
-		outPath = fmt.Sprintf("%s.json", baseName)
+		outPath = fmt.Sprintf("grafana-%s.json", baseName)
 	}
 
 	if err := SaveDashboard(converted, outPath); err != nil {
@@ -109,7 +109,7 @@ func MigrateFromFolder(ctx context.Context, folder string, output string) error 
 
 	outDir := output
 	if outDir == "" {
-		outDir = "grafana_dashboards"
+		outDir = "grafana-" + filepath.Base(folder)
 	}
 
 	var wg sync.WaitGroup

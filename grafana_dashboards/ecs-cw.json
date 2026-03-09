@@ -1,0 +1,58 @@
+{
+  "title": "ecs-cw",
+  "panels": [
+    {
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "ECS Service CPU",
+      "targets": [
+        {
+          "refId": "A",
+          "region": "us-west-2",
+          "namespace": "AWS/ECS",
+          "metricName": "CPUUtilization",
+          "dimensions": {
+            "ClusterName": "my-ecs-cluster",
+            "ServiceName": "my-ecs-service"
+          },
+          "statistic": "Average",
+          "period": "60",
+          "matchExact": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "ECS Service Memory",
+      "targets": [
+        {
+          "refId": "A",
+          "region": "us-west-2",
+          "namespace": "AWS/ECS",
+          "metricName": "MemoryUtilization",
+          "dimensions": {
+            "ClusterName": "my-ecs-cluster",
+            "ServiceName": "my-ecs-service"
+          },
+          "statistic": "Average",
+          "period": "60",
+          "matchExact": true
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 16
+}

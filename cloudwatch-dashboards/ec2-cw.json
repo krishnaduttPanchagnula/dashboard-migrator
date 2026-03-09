@@ -1,0 +1,122 @@
+{
+  "widgets": [
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          [
+            "AWS/EC2",
+            "CPUUtilization",
+            "InstanceId",
+            "YOUR_INSTANCE_ID",
+            { "color": "#d13212" }
+          ]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "YOUR_REGION",
+        "title": "CPU Utilization (%)",
+        "period": 300,
+        "stat": "Average"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          [
+            "AWS/EC2",
+            "StatusCheckFailed",
+            "InstanceId",
+            "YOUR_INSTANCE_ID",
+            { "color": "#d13212" }
+          ],
+          [".", "StatusCheckFailed_Instance", ".", ".", { "color": "#ff7f0e" }],
+          [".", "StatusCheckFailed_System", ".", ".", { "color": "#1f77b4" }]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "YOUR_REGION",
+        "title": "Status Checks (Failed)",
+        "period": 300,
+        "stat": "Maximum"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          [
+            "AWS/EC2",
+            "NetworkIn",
+            "InstanceId",
+            "YOUR_INSTANCE_ID",
+            { "color": "#2ca02c" }
+          ],
+          [".", "NetworkOut", ".", ".", { "color": "#9467bd" }]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "YOUR_REGION",
+        "title": "Network Traffic (Bytes)",
+        "period": 300,
+        "stat": "Sum"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          ["AWS/EC2", "DiskReadBytes", "InstanceId", "YOUR_INSTANCE_ID"],
+          [".", "DiskWriteBytes", ".", "."]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "YOUR_REGION",
+        "title": "Disk I/O (Bytes)",
+        "period": 300,
+        "stat": "Sum"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 12,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          [
+            "CWAgent",
+            "mem_used_percent",
+            "InstanceId",
+            "YOUR_INSTANCE_ID",
+            { "color": "#e377c2" }
+          ]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "YOUR_REGION",
+        "title": "Memory Used % (Requires CloudWatch Agent)",
+        "period": 300,
+        "stat": "Average"
+      }
+    }
+  ]
+}

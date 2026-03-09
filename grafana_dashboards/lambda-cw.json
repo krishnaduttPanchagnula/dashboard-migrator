@@ -1,0 +1,80 @@
+{
+  "title": "lambda-cw",
+  "panels": [
+    {
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "Lambda Invocations and Errors",
+      "targets": [
+        {
+          "refId": "A",
+          "region": "us-east-1",
+          "namespace": "AWS/Lambda",
+          "metricName": "Invocations",
+          "dimensions": {
+            "FunctionName": "my-function-name"
+          },
+          "statistic": "Sum",
+          "period": "300",
+          "matchExact": true
+        },
+        {
+          "refId": "B",
+          "region": "us-east-1",
+          "namespace": "AWS/Lambda",
+          "metricName": "Errors",
+          "dimensions": {
+            "FunctionName": "my-function-name"
+          },
+          "statistic": "Sum",
+          "period": "300",
+          "matchExact": true
+        },
+        {
+          "refId": "C",
+          "region": "us-east-1",
+          "namespace": "AWS/Lambda",
+          "metricName": "Throttles",
+          "dimensions": {
+            "FunctionName": "my-function-name"
+          },
+          "statistic": "Sum",
+          "period": "300",
+          "matchExact": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "Lambda Duration",
+      "targets": [
+        {
+          "refId": "A",
+          "region": "us-east-1",
+          "namespace": "AWS/Lambda",
+          "metricName": "Duration",
+          "dimensions": {
+            "FunctionName": "my-function-name"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 16
+}

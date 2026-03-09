@@ -1,0 +1,179 @@
+{
+  "title": "ec2-cw",
+  "panels": [
+    {
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "CPU Utilization (%)",
+      "targets": [
+        {
+          "refId": "A",
+          "region": "YOUR_REGION",
+          "namespace": "AWS/EC2",
+          "metricName": "CPUUtilization",
+          "dimensions": {
+            "InstanceId": "YOUR_INSTANCE_ID"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "Status Checks (Failed)",
+      "targets": [
+        {
+          "refId": "A",
+          "region": "YOUR_REGION",
+          "namespace": "AWS/EC2",
+          "metricName": "StatusCheckFailed",
+          "dimensions": {
+            "InstanceId": "YOUR_INSTANCE_ID"
+          },
+          "statistic": "Maximum",
+          "period": "300",
+          "matchExact": true
+        },
+        {
+          "refId": "B",
+          "region": "YOUR_REGION",
+          "namespace": "AWS/EC2",
+          "metricName": "StatusCheckFailed_Instance",
+          "dimensions": {
+            "InstanceId": "YOUR_INSTANCE_ID"
+          },
+          "statistic": "Maximum",
+          "period": "300",
+          "matchExact": true
+        },
+        {
+          "refId": "C",
+          "region": "YOUR_REGION",
+          "namespace": "AWS/EC2",
+          "metricName": "StatusCheckFailed_System",
+          "dimensions": {
+            "InstanceId": "YOUR_INSTANCE_ID"
+          },
+          "statistic": "Maximum",
+          "period": "300",
+          "matchExact": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "Network Traffic (Bytes)",
+      "targets": [
+        {
+          "refId": "A",
+          "region": "YOUR_REGION",
+          "namespace": "AWS/EC2",
+          "metricName": "NetworkIn",
+          "dimensions": {
+            "InstanceId": "YOUR_INSTANCE_ID"
+          },
+          "statistic": "Sum",
+          "period": "300",
+          "matchExact": true
+        },
+        {
+          "refId": "B",
+          "region": "YOUR_REGION",
+          "namespace": "AWS/EC2",
+          "metricName": "NetworkOut",
+          "dimensions": {
+            "InstanceId": "YOUR_INSTANCE_ID"
+          },
+          "statistic": "Sum",
+          "period": "300",
+          "matchExact": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "gridPos": {
+        "x": 12,
+        "y": 6,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "Disk I/O (Bytes)",
+      "targets": [
+        {
+          "refId": "A",
+          "region": "YOUR_REGION",
+          "namespace": "AWS/EC2",
+          "metricName": "DiskReadBytes",
+          "dimensions": {
+            "InstanceId": "YOUR_INSTANCE_ID"
+          },
+          "statistic": "Sum",
+          "period": "300",
+          "matchExact": true
+        },
+        {
+          "refId": "B",
+          "region": "YOUR_REGION",
+          "namespace": "AWS/EC2",
+          "metricName": "DiskWriteBytes",
+          "dimensions": {
+            "InstanceId": "YOUR_INSTANCE_ID"
+          },
+          "statistic": "Sum",
+          "period": "300",
+          "matchExact": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "Memory Used % (Requires CloudWatch Agent)",
+      "targets": [
+        {
+          "refId": "A",
+          "region": "YOUR_REGION",
+          "namespace": "CWAgent",
+          "metricName": "mem_used_percent",
+          "dimensions": {
+            "InstanceId": "YOUR_INSTANCE_ID"
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 16
+}
