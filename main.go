@@ -1,6 +1,6 @@
 package main
 
-import "github.com/krishna/dm/cmd"
+import "github.com/krishnaduttPanchagnula/dashboard-migrator/cmd"
 
 func main() {
 	cmd.Execute()

@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/krishna/dm/internal/migrator"
+	"github.com/krishnaduttPanchagnula/dashboard-migrator/internal/migrator"
 	"github.com/spf13/cobra"
 )
 

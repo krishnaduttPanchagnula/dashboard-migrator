@@ -1,4 +1,4 @@
-module github.com/krishna/dm
+module github.com/krishnaduttPanchagnula/dashboard-migrator
 
 go 1.25.7
 

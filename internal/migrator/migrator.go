@@ -8,8 +8,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/krishna/dm/internal/aws"
-	"github.com/krishna/dm/internal/ui"
+	"github.com/krishnaduttPanchagnula/dashboard-migrator/internal/aws"
+	"github.com/krishnaduttPanchagnula/dashboard-migrator/internal/ui"
 )
 
 func MigrateFromAWS(ctx context.Context, region string) error {
