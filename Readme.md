@@ -19,16 +19,23 @@ It operates in three primary modes:
 
 ## Installation
 
+### Using Homebrew (macOS & Linux)
+You can easily install `dm` using Homebrew directly from this repository:
+
+```bash
+brew install krishnaduttPanchagnula/dashboard-migrator/dm
+```
+
 ### Using Pre-compiled Binaries
-The easiest way to install `dm` is by downloading a pre-compiled binary from the [Releases](https://github.com/krishna/dm/releases) page. We provide binaries for Linux, macOS (Darwin), and Windows across multiple architectures (`amd64`, `arm64`, and `386`).
+The easiest way to install `dm` is by downloading a pre-compiled binary from the [Releases](https://github.com/krishnaduttPanchagnula/dashboard-migrator/releases) page. We provide binaries for Linux, macOS (Darwin), and Windows across multiple architectures (`amd64`, `arm64`, and `386`).
 
 Extract the archive and move the `dm` executable to a directory in your `$PATH`.
 
 ### Build from Source
 If you have Go installed (1.20+), you can build it from source:
 ```bash
-git clone https://github.com/krishna/dm.git
-cd dm
+git clone https://github.com/krishnaduttPanchagnula/dashboard-migrator.git
+cd dashboard-migrator
 go build -o dm .
 sudo mv dm /usr/local/bin/
 ```
