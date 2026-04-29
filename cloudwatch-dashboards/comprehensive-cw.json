@@ -1,0 +1,205 @@
+{
+  "widgets": [
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          ["AWS/EC2", "CPUUtilization", "InstanceId", "i-1234567890abcdef0"]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "title": "EC2 CPU (timeSeries)",
+        "period": 300,
+        "stat": "Average"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          ["AWS/EC2", "CPUUtilization", "InstanceId", "i-1234567890abcdef0"]
+        ],
+        "view": "singleValue",
+        "region": "us-east-1",
+        "title": "EC2 CPU (singleValue/stat)",
+        "period": 300,
+        "stat": "Average"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          ["AWS/EC2", "CPUUtilization", "InstanceId", "i-1234567890abcdef0"]
+        ],
+        "view": "gauge",
+        "region": "us-east-1",
+        "title": "EC2 CPU (gauge)",
+        "period": 300,
+        "stat": "Average"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          ["AWS/EC2", "NetworkIn", "InstanceId", "i-1234567890abcdef0"],
+          [".", "NetworkOut", ".", "."]
+        ],
+        "view": "pie",
+        "region": "us-east-1",
+        "title": "Network In/Out (pie)",
+        "period": 300,
+        "stat": "Sum"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 12,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          ["AWS/Lambda", "Invocations", "FunctionName", "my-func"],
+          [".", "Errors", ".", "."],
+          [".", "Throttles", ".", "."]
+        ],
+        "view": "bar",
+        "region": "us-east-1",
+        "title": "Lambda Metrics (bar)",
+        "period": 300,
+        "stat": "Sum"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 12,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          ["AWS/ApiGateway", "Count", "ApiName", "my-api", {"id": "m1"}]
+        ],
+        "view": "table",
+        "region": "us-east-1",
+        "title": "API Gateway Requests (table)",
+        "period": 60,
+        "stat": "Sum"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 18,
+      "width": 24,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          ["AWS/EC2", "CPUUtilization", "InstanceId", "i-aaa"],
+          [".", ".", ".", "i-bbb"],
+          [".", ".", ".", "i-ccc"]
+        ],
+        "view": "timeSeries",
+        "stacked": true,
+        "region": "us-east-1",
+        "title": "Stacked CPU Across Instances",
+        "period": 300,
+        "stat": "Average"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 24,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          [{"expression": "m1/60", "label": "TPS", "id": "e1", "region": "us-east-1"}],
+          ["AWS/ApiGateway", "Count", "ApiName", "my-api", {"id": "m1", "visible": false}]
+        ],
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "title": "Math Expression (TPS)",
+        "period": 60,
+        "stat": "Sum"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 24,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          ["AWS/ApiGateway", "Latency", "ApiName", "my-api", "Method", "POST", {"stat": "p50", "label": "p50"}],
+          ["...", {"stat": "p90", "label": "p90"}],
+          ["...", {"stat": "p99", "label": "p99"}]
+        ],
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "title": "Latency Percentiles (ellipsis)",
+        "period": 60,
+        "stat": "p99"
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 30,
+      "width": 24,
+      "height": 3,
+      "properties": {
+        "markdown": "# Dashboard Info\nThis is a **comprehensive** test dashboard covering all CloudWatch widget types.\n\n- EC2 metrics\n- Lambda metrics\n- API Gateway metrics",
+        "title": "Dashboard Description"
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 33,
+      "width": 24,
+      "height": 8,
+      "properties": {
+        "query": "SOURCE '/aws/lambda/my-function' | fields @timestamp, @message | sort @timestamp desc | limit 100",
+        "region": "us-east-1",
+        "title": "Lambda Logs",
+        "view": "table"
+      }
+    },
+    {
+      "type": "alarm",
+      "x": 0,
+      "y": 41,
+      "width": 24,
+      "height": 4,
+      "properties": {
+        "title": "Active Alarms",
+        "alarms": [
+          "arn:aws:cloudwatch:us-east-1:123456789012:alarm:HighCPU",
+          "arn:aws:cloudwatch:us-east-1:123456789012:alarm:HighMemory"
+        ]
+      }
+    }
+  ]
+}

@@ -1,4 +1,24 @@
 {
+  "id": null,
+  "uid": null,
+  "__inputs": [
+    {
+      "name": "DS_CLOUDWATCH",
+      "label": "CloudWatch",
+      "description": "CloudWatch datasource for migrated panels",
+      "type": "datasource",
+      "pluginId": "cloudwatch",
+      "pluginName": "CloudWatch"
+    }
+  ],
+  "__requires": [
+    {
+      "type": "panel",
+      "id": "timeseries",
+      "name": "Time series",
+      "version": ""
+    }
+  ],
   "title": "ecs-cw",
   "panels": [
     {
@@ -11,19 +31,35 @@
       },
       "type": "timeseries",
       "title": "ECS Service CPU",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
       "targets": [
         {
           "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
           "region": "us-west-2",
           "namespace": "AWS/ECS",
           "metricName": "CPUUtilization",
           "dimensions": {
-            "ClusterName": "my-ecs-cluster",
-            "ServiceName": "my-ecs-service"
+            "ClusterName": [
+              "my-ecs-cluster"
+            ],
+            "ServiceName": [
+              "my-ecs-service"
+            ]
           },
           "statistic": "Average",
           "period": "60",
-          "matchExact": true
+          "matchExact": true,
+          "id": "queryA"
         }
       ]
     },
@@ -37,22 +73,59 @@
       },
       "type": "timeseries",
       "title": "ECS Service Memory",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
       "targets": [
         {
           "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
           "region": "us-west-2",
           "namespace": "AWS/ECS",
           "metricName": "MemoryUtilization",
           "dimensions": {
-            "ClusterName": "my-ecs-cluster",
-            "ServiceName": "my-ecs-service"
+            "ClusterName": [
+              "my-ecs-cluster"
+            ],
+            "ServiceName": [
+              "my-ecs-service"
+            ]
           },
           "statistic": "Average",
           "period": "60",
-          "matchExact": true
+          "matchExact": true,
+          "id": "queryA"
         }
       ]
     }
   ],
-  "schemaVersion": 16
+  "schemaVersion": 39,
+  "templating": {
+    "list": [
+      {
+        "current": {},
+        "name": "datasource",
+        "label": "Datasource",
+        "type": "datasource",
+        "query": "cloudwatch",
+        "refresh": 1,
+        "regex": "",
+        "includeAll": false,
+        "options": []
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "editable": true
 }

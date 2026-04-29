@@ -9,12 +9,13 @@ import (
 )
 
 var (
-	region     string
-	from       string
-	to         string
-	fromFile   string
-	fromFolder string
-	output     string
+	region        string
+	from          string
+	to            string
+	fromFile      string
+	fromFolder    string
+	output        string
+	datasourceUID string
 )
 
 var migrateCmd = &cobra.Command{
@@ -23,6 +24,11 @@ var migrateCmd = &cobra.Command{
 	Long:  `Migrate dashboards from AWS to Grafana or locally.`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		ctx := context.Background()
+
+		// Apply custom datasource UID if provided
+		if datasourceUID != "" {
+			migrator.DefaultCloudWatchDatasource.UID = datasourceUID
+		}
 
 		// Case 1: Migrate from AWS
 		if from == "aws" && to == "grafana" {
@@ -55,4 +61,5 @@ func init() {
 	migrateCmd.Flags().StringVar(&fromFile, "from-file", "", "Path to source dashboard file")
 	migrateCmd.Flags().StringVar(&fromFolder, "from-folder", "", "Path to source dashboard folder")
 	migrateCmd.Flags().StringVar(&output, "output", "", "Path to output file or folder")
+	migrateCmd.Flags().StringVar(&datasourceUID, "datasource-uid", "", "Grafana CloudWatch datasource UID (default: ${DS_CLOUDWATCH})")
 }

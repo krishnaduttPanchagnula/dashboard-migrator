@@ -1,38 +1,48 @@
 # Dashboard Migrator (dm)
 
-`dm` (Dashboard Migrator) is a powerful, interactive command-line tool written in Go, specifically designed to bridge the gap between AWS CloudWatch and Grafana. It allows users to quickly convert CloudWatch dashboard formats into Grafana JSON dashboard definitions.
+A command-line tool written in Go that migrates AWS CloudWatch dashboards to Grafana. It converts CloudWatch's JSON dashboard format into Grafana-compatible JSON, handling metric arrays, dot/ellipsis inheritance, math expressions, and all widget types.
 
-## What does this tool do?
+![Migrated dashboard in Grafana](docs/grafana-dashboard.png)
 
-Translating AWS CloudWatch JSON format to Grafana's complex JSON dashboard definitions can be tedious and error-prone. This tool parses the complex structure of CloudWatch metric representations—including array inheritance, statistics, dimensional mappings, and implicit logic—and translates them accurately into Grafana `timeseries` target definitions. 
+## Supported Widget & Panel Types
 
-It operates in three primary modes:
+| CloudWatch Widget | CloudWatch View | Grafana Panel Type |
+|---|---|---|
+| `metric` | `timeSeries` | `timeseries` |
+| `metric` | `singleValue` | `stat` |
+| `metric` | `gauge` | `gauge` |
+| `metric` | `pie` | `piechart` |
+| `metric` | `bar` | `barchart` |
+| `metric` | `table` | `table` |
+| `text` | - | `text` (markdown preserved) |
+| `log` | - | `logs` (query + region preserved) |
+| `alarm` | - | `alertlist` (alarm ARNs preserved) |
 
-1. **Direct AWS Migration (`--from aws --to grafana`)**: 
-   Fetches all custom dashboards directly from your AWS account using standard AWS configuration profiles. It presents an interactive, multi-select list (powered by Bubble Tea) where you can choose which dashboards you wish to migrate. The selected dashboards are seamlessly translated and saved locally into a `grafana` directory.
-   
-2. **Single File Migration (`--from-file`)**:
-   Locally convert an existing AWS CloudWatch JSON file into a Grafana dashboard file.
-   
-3. **Bulk Folder Migration (`--from-folder`)**:
-   Recursively reads a local directory for CloudWatch JSON dashboard files, performing parallel, race-condition-safe conversions on all files and outputting them into a target directory.
+Additional features converted:
+- **Metric math expressions** (`SEARCH()`, arithmetic, etc.)
+- **Single-dot (`.`) inheritance** between metric rows
+- **Ellipsis (`...`) inheritance** for repeated metrics with different stats/dimensions
+- **Stacked charts** mapped to Grafana stacking config
+- **Per-metric overrides** (stat, region, label, period, visibility)
+- **Datasource templating** variable for runtime datasource selection
+- **`__inputs` / `__requires`** sections for Grafana import compatibility
 
 ## Installation
 
-### Using Homebrew (macOS & Linux)
-You can easily install `dm` using Homebrew directly from this repository:
+### Homebrew (macOS & Linux)
 
 ```bash
 brew install krishnaduttPanchagnula/dashboard-migrator/dm
 ```
 
-### Using Pre-compiled Binaries
-The easiest way to install `dm` is by downloading a pre-compiled binary from the [Releases](https://github.com/krishnaduttPanchagnula/dashboard-migrator/releases) page. We provide binaries for Linux, macOS (Darwin), and Windows across multiple architectures (`amd64`, `arm64`, and `386`).
+### Pre-compiled Binaries
 
-Extract the archive and move the `dm` executable to a directory in your `$PATH`.
+Download from the [Releases](https://github.com/krishnaduttPanchagnula/dashboard-migrator/releases) page. Binaries are available for Linux, macOS, and Windows (`amd64`, `arm64`, `386`).
 
 ### Build from Source
-If you have Go installed (1.20+), you can build it from source:
+
+Requires Go 1.20+.
+
 ```bash
 git clone https://github.com/krishnaduttPanchagnula/dashboard-migrator.git
 cd dashboard-migrator
@@ -40,47 +50,123 @@ go build -o dm .
 sudo mv dm /usr/local/bin/
 ```
 
-## How to Use
+## Usage
 
-### 1. Direct from AWS
-*Make sure your standard AWS environment variables (`AWS_PROFILE`, `AWS_REGION`, etc.) are configured or you are running this on a machine with configured AWS credentials.*
+### 1. Migrate directly from AWS
+
+Fetches dashboards from your AWS account and presents an interactive multi-select list.
 
 ```bash
-# Will present an interactive list of your AWS CloudWatch Dashboards
 dm migrate --from aws --to grafana --region us-east-1
 ```
-*Dashboards are saved into the `./grafana/<dashboard-name>.json` folder.*
 
-### 2. Single File Migration
-Convert a local CloudWatch dashboard JSON file:
+Output is saved to `./grafana/<dashboard-name>.json`.
 
-```bash
-dm migrate --from-file ./cloudwatch-dash.json
-```
-*If `--output` is not specified, it will default to `./grafana-cloudwatch-dash.json`.*
+Requires standard AWS credentials (`AWS_PROFILE`, `AWS_REGION`, environment variables, or instance profile).
 
-To specify an output explicitly:
-```bash
-dm migrate --from-file ./cloudwatch-dash.json --output ./my-grafana-dash.json
-```
-
-### 3. Bulk Folder Migration
-Convert an entire directory containing multiple CloudWatch dashboard JSON files concurrently:
+### 2. Migrate a single file
 
 ```bash
-dm migrate --from-folder ./aws_exports/
+dm migrate --from-file ./my-cloudwatch-dashboard.json
 ```
-*If `--output` is not specified, it defaults to a folder named `grafana-aws_exports`.*
 
-To specify an output directory explicitly:
+Default output: `./grafana-my-cloudwatch-dashboard.json`
+
+Specify output path:
+
 ```bash
-dm migrate --from-folder ./aws_exports/ --output ./grafana_ready/
+dm migrate --from-file ./my-cw-dash.json --output ./grafana-dash.json
 ```
+
+### 3. Migrate an entire folder
+
+Converts all `.json` files in the folder concurrently.
+
+```bash
+dm migrate --from-folder ./cloudwatch-dashboards/
+```
+
+Default output: `./grafana-cloudwatch-dashboards/`
+
+Specify output directory:
+
+```bash
+dm migrate --from-folder ./cloudwatch-dashboards/ --output ./grafana_dashboards/
+```
+
+### 4. Custom datasource UID
+
+Override the default datasource UID used in generated panels:
+
+```bash
+dm migrate --from-file ./dash.json --datasource-uid my-cloudwatch-ds
+```
+
+### All flags
+
+```
+dm migrate [flags]
+
+Flags:
+      --from string            Source (e.g., aws)
+      --to string              Destination (e.g., grafana)
+      --region string          AWS Region
+      --from-file string       Path to source dashboard file
+      --from-folder string     Path to source dashboard folder
+      --output string          Path to output file or folder
+      --datasource-uid string  Grafana CloudWatch datasource UID (default: $datasource template var)
+```
+
+## Testing with Grafana (Docker)
+
+A `docker-compose.yaml` is included to spin up a local Grafana instance with provisioned dashboards for testing.
+
+```bash
+# 1. Migrate the sample dashboards
+dm migrate --from-folder ./cloudwatch-dashboards/ --output ./grafana_dashboards/
+
+# 2. Start Grafana
+docker compose up -d
+
+# 3. Open Grafana
+open http://localhost:3000
+# Default credentials: admin / admin
+```
+
+The migrated dashboards appear under the **CloudWatch Migrated** folder.
+
+![CloudWatch Migrated folder in Grafana](docs/grafana-dashboard-list.png)
+
+To stop Grafana:
+
+```bash
+docker compose down
+```
+
+## Sample Dashboards
+
+The `cloudwatch-dashboards/` directory contains sample CloudWatch dashboards for testing:
+
+| File | Description |
+|---|---|
+| `comprehensive-cw.json` | All widget types: timeSeries, singleValue, gauge, pie, bar, table, text, log, alarm, stacked, math expressions, ellipsis inheritance |
+| `ec2-cw.json` | EC2 metrics with dot inheritance |
+| `ecs-cw.json` | ECS CPU and memory |
+| `eks-cw.json` | EKS ContainerInsights |
+| `lambda-cw.json` | Lambda invocations, errors, duration |
+| `rds-cw.json` | RDS CPU and connections |
+
+## How It Works
+
+1. **Parse** the CloudWatch dashboard JSON, extracting widgets and their properties
+2. **Convert** each widget to the corresponding Grafana panel type
+3. **Transform** CloudWatch metric arrays (with `.` and `...` shorthand) into explicit Grafana targets with namespace, metric name, dimensions, stat, and period
+4. **Map** math expressions to Grafana expression targets
+5. **Generate** a complete Grafana dashboard JSON with templating variables, `__inputs`, `__requires`, and proper schema version
 
 ## Limitations
 
-Currently, the `dm` tool provides robust conversion but has a few known limitations:
-- **Panel Support**: It heavily focuses on converting standard CloudWatch `metric` panels into Grafana `timeseries` panels, and `text` panels into Grafana `text` panels. Other more esoteric CloudWatch widget types (like custom widgets, alarm widgets, or log tables) may fall back to generic "graph" skeletons that require manual Grafana tweaking.
-- **Metric Math**: Complex CloudWatch Metric Math formulas (e.g., using `SEARCH()` expressions or dynamic math strings mapped as expressions rather than standard dimensional arrays) might not convert perfectly and will need manual validation in Grafana.
-- **Visual Styling**: Fine-grained visual formatting explicitly defined in CloudWatch (like strict custom hexadecimal colors mapped to specific dimensions) are intentionally stripped to allow Grafana's thematic engines to manage the aesthetic.
-- **Dashboard Schema**: The tool exports to Grafana Schema Version 16. If you are importing into a very old Grafana instance, you may encounter strict typing errors. 
+- **Visual styling**: CloudWatch-specific colors are stripped; Grafana applies its own theme
+- **Custom widgets**: Non-standard CloudWatch widget types fall back to a generic `graph` panel
+- **Alarm panel**: Alarm ARNs are stored as tags but not directly wired to Grafana alerting rules (requires manual setup)
+- **Log queries**: CloudWatch Logs Insights queries are preserved but require a working CloudWatch datasource in Grafana to execute

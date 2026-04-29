@@ -1,4 +1,24 @@
 {
+  "id": null,
+  "uid": null,
+  "__inputs": [
+    {
+      "name": "DS_CLOUDWATCH",
+      "label": "CloudWatch",
+      "description": "CloudWatch datasource for migrated panels",
+      "type": "datasource",
+      "pluginId": "cloudwatch",
+      "pluginName": "CloudWatch"
+    }
+  ],
+  "__requires": [
+    {
+      "type": "panel",
+      "id": "timeseries",
+      "name": "Time series",
+      "version": ""
+    }
+  ],
   "title": "rds-cw",
   "panels": [
     {
@@ -11,18 +31,32 @@
       },
       "type": "timeseries",
       "title": "RDS CPU",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
       "targets": [
         {
           "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
           "region": "eu-central-1",
           "namespace": "AWS/RDS",
           "metricName": "CPUUtilization",
           "dimensions": {
-            "DBInstanceIdentifier": "my-rds-db"
+            "DBInstanceIdentifier": [
+              "my-rds-db"
+            ]
           },
           "statistic": "Average",
           "period": "300",
-          "matchExact": true
+          "matchExact": true,
+          "id": "queryA"
         }
       ]
     },
@@ -36,21 +70,56 @@
       },
       "type": "timeseries",
       "title": "RDS DB Connections",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
       "targets": [
         {
           "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
           "region": "eu-central-1",
           "namespace": "AWS/RDS",
           "metricName": "DatabaseConnections",
           "dimensions": {
-            "DBInstanceIdentifier": "my-rds-db"
+            "DBInstanceIdentifier": [
+              "my-rds-db"
+            ]
           },
           "statistic": "Maximum",
           "period": "300",
-          "matchExact": true
+          "matchExact": true,
+          "id": "queryA"
         }
       ]
     }
   ],
-  "schemaVersion": 16
+  "schemaVersion": 39,
+  "templating": {
+    "list": [
+      {
+        "current": {},
+        "name": "datasource",
+        "label": "Datasource",
+        "type": "datasource",
+        "query": "cloudwatch",
+        "refresh": 1,
+        "regex": "",
+        "includeAll": false,
+        "options": []
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "editable": true
 }
