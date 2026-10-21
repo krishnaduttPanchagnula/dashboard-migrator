@@ -1,0 +1,4113 @@
+{
+  "id": null,
+  "uid": null,
+  "__inputs": [
+    {
+      "name": "DS_CLOUDWATCH",
+      "label": "CloudWatch",
+      "description": "CloudWatch datasource for migrated panels",
+      "type": "datasource",
+      "pluginId": "cloudwatch",
+      "pluginName": "CloudWatch"
+    }
+  ],
+  "__requires": [
+    {
+      "type": "datasource",
+      "id": "cloudwatch",
+      "name": "CloudWatch",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "timeseries",
+      "name": "Time series",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "text",
+      "name": "Text",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "stat",
+      "name": "Stat",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "piechart",
+      "name": "Pie chart",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "barchart",
+      "name": "Bar chart",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "table",
+      "name": "Table",
+      "version": ""
+    }
+  ],
+  "title": "iceberg-metadata",
+  "tags": [
+    "cloudwatch",
+    "migrated"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 6,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "snapshot.total_data_files",
+          "dimensions": {
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA"
+        },
+        {
+          "refId": "B",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "snapshot.total_delete_files",
+          "dimensions": {
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryB"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "gridPos": {
+        "x": 6,
+        "y": 1,
+        "w": 6,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "snapshot.total_records",
+          "dimensions": {
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "matchExact": true,
+          "id": "queryA"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      },
+      "type": "text",
+      "title": "",
+      "options": {
+        "code": {
+          "language": "markdown",
+          "showLineNumbers": false
+        },
+        "content": "# Table metrics",
+        "mode": "markdown"
+      }
+    },
+    {
+      "id": 4,
+      "gridPos": {
+        "x": 12,
+        "y": 1,
+        "w": 6,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "snapshot.added_records",
+          "dimensions": {
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "matchExact": true,
+          "id": "queryA"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "gridPos": {
+        "x": 18,
+        "y": 1,
+        "w": 6,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "snapshot.added_data_files",
+          "dimensions": {
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "matchExact": true,
+          "id": "queryA"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 6,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "snapshot.changed_partition_count",
+          "dimensions": {
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "matchExact": true,
+          "id": "queryA"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 24,
+        "h": 1
+      },
+      "type": "text",
+      "title": "",
+      "options": {
+        "code": {
+          "language": "markdown",
+          "showLineNumbers": false
+        },
+        "content": "# Partitions metrics",
+        "mode": "markdown"
+      }
+    },
+    {
+      "id": 8,
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 12,
+        "h": 6
+      },
+      "type": "stat",
+      "title": "partitions.min_record_count, partitions.max_record_count, partitions.avg_record_count",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.min_record_count",
+          "dimensions": {
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA"
+        },
+        {
+          "refId": "B",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.max_record_count",
+          "dimensions": {
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryB"
+        },
+        {
+          "refId": "C",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.avg_record_count",
+          "dimensions": {
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryC"
+        }
+      ],
+      "options": {
+        "colorMode": "none",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 9,
+      "gridPos": {
+        "x": 12,
+        "y": 14,
+        "w": 12,
+        "h": 6
+      },
+      "type": "stat",
+      "title": "partitions.min_file_count, partitions.max_file_count, partitions.avg_file_count",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.min_file_count",
+          "dimensions": {
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA"
+        },
+        {
+          "refId": "B",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.max_file_count",
+          "dimensions": {
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryB"
+        },
+        {
+          "refId": "C",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.avg_file_count",
+          "dimensions": {
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryC"
+        }
+      ],
+      "options": {
+        "colorMode": "none",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 10,
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 24,
+        "h": 1
+      },
+      "type": "text",
+      "title": "",
+      "options": {
+        "code": {
+          "language": "markdown",
+          "showLineNumbers": false
+        },
+        "content": "# Files metrics",
+        "mode": "markdown"
+      }
+    },
+    {
+      "id": 11,
+      "gridPos": {
+        "x": 0,
+        "y": 33,
+        "w": 12,
+        "h": 5
+      },
+      "type": "stat",
+      "title": "",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "files.min_record_count",
+          "dimensions": {
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "matchExact": true,
+          "id": "queryA"
+        },
+        {
+          "refId": "B",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "files.max_record_count",
+          "dimensions": {
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "matchExact": true,
+          "id": "queryB"
+        },
+        {
+          "refId": "C",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "files.avg_record_count",
+          "dimensions": {
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "matchExact": true,
+          "id": "queryC"
+        }
+      ],
+      "options": {
+        "colorMode": "none",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 12,
+      "gridPos": {
+        "x": 12,
+        "y": 33,
+        "w": 12,
+        "h": 5
+      },
+      "type": "stat",
+      "title": "",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "files.min_file_size",
+          "dimensions": {
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA"
+        },
+        {
+          "refId": "B",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "files.max_file_size",
+          "dimensions": {
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryB"
+        },
+        {
+          "refId": "C",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "files.avg_file_size",
+          "dimensions": {
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryC"
+        }
+      ],
+      "options": {
+        "colorMode": "none",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 13,
+      "gridPos": {
+        "x": 12,
+        "y": 7,
+        "w": 6,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "glue.numberOfBytesCompacted",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "AWS/Glue",
+          "metricName": "Number of bytes compacted",
+          "dimensions": {
+            "DATABASE_NAME": [
+              "icebergdb"
+            ],
+            "TABLE_NAME": [
+              "metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "matchExact": true,
+          "id": "queryA"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 14,
+      "gridPos": {
+        "x": 18,
+        "y": 7,
+        "w": 6,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "glue.numberOfFilesCompacted",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "AWS/Glue",
+          "metricName": "Number of files compacted",
+          "dimensions": {
+            "DATABASE_NAME": [
+              "icebergdb"
+            ],
+            "TABLE_NAME": [
+              "metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 15,
+      "gridPos": {
+        "x": 18,
+        "y": 20,
+        "w": 6,
+        "h": 6
+      },
+      "type": "piechart",
+      "title": "",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 0}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA"
+        },
+        {
+          "refId": "B",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 1}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryB"
+        },
+        {
+          "refId": "C",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 10}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryC"
+        },
+        {
+          "refId": "D",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 11}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryD"
+        },
+        {
+          "refId": "E",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 12}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryE"
+        },
+        {
+          "refId": "F",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 13}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryF"
+        },
+        {
+          "refId": "G",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 14}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryG"
+        },
+        {
+          "refId": "H",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 15}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryH"
+        },
+        {
+          "refId": "I",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 2}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryI"
+        },
+        {
+          "refId": "J",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 3}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryJ"
+        },
+        {
+          "refId": "K",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 4}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryK"
+        },
+        {
+          "refId": "L",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 5}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryL"
+        },
+        {
+          "refId": "M",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 6}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryM"
+        },
+        {
+          "refId": "N",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 7}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryN"
+        },
+        {
+          "refId": "O",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 8}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryO"
+        },
+        {
+          "refId": "P",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 9}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryP"
+        },
+        {
+          "refId": "Q",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 0}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryQ"
+        },
+        {
+          "refId": "R",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 1}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryR"
+        },
+        {
+          "refId": "S",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 10}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryS"
+        },
+        {
+          "refId": "T",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 11}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryT"
+        },
+        {
+          "refId": "U",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 12}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryU"
+        },
+        {
+          "refId": "V",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 13}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryV"
+        },
+        {
+          "refId": "W",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 14}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryW"
+        },
+        {
+          "refId": "X",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 15}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryX"
+        },
+        {
+          "refId": "Y",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 2}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryY"
+        },
+        {
+          "refId": "Z",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 3}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryZ"
+        },
+        {
+          "refId": "A26",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 4}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA26"
+        },
+        {
+          "refId": "A27",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 5}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA27"
+        },
+        {
+          "refId": "A28",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 6}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA28"
+        },
+        {
+          "refId": "A29",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 7}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA29"
+        },
+        {
+          "refId": "A30",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 8}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA30"
+        },
+        {
+          "refId": "A31",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 9}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA31"
+        },
+        {
+          "refId": "A32",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 0}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA32"
+        },
+        {
+          "refId": "A33",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 1}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA33"
+        },
+        {
+          "refId": "A34",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 10}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA34"
+        },
+        {
+          "refId": "A35",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 11}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA35"
+        },
+        {
+          "refId": "A36",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 12}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA36"
+        },
+        {
+          "refId": "A37",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 13}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA37"
+        },
+        {
+          "refId": "A38",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 14}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA38"
+        },
+        {
+          "refId": "A39",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 15}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA39"
+        },
+        {
+          "refId": "A40",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 2}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA40"
+        },
+        {
+          "refId": "A41",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 3}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA41"
+        },
+        {
+          "refId": "A42",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 4}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA42"
+        },
+        {
+          "refId": "A43",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 5}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA43"
+        },
+        {
+          "refId": "A44",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 6}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA44"
+        },
+        {
+          "refId": "A45",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 7}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA45"
+        },
+        {
+          "refId": "A46",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 8}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA46"
+        },
+        {
+          "refId": "A47",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.file_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 9}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA47"
+        }
+      ],
+      "options": {
+        "displayLabels": [
+          "name",
+          "percent"
+        ],
+        "legend": {
+          "displayMode": "list",
+          "placement": "right",
+          "showLegend": true,
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "pieType": "pie",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "text": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 16,
+      "gridPos": {
+        "x": 18,
+        "y": 26,
+        "w": 6,
+        "h": 6
+      },
+      "type": "piechart",
+      "title": "",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 0}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA"
+        },
+        {
+          "refId": "B",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 1}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryB"
+        },
+        {
+          "refId": "C",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 10}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryC"
+        },
+        {
+          "refId": "D",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 11}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryD"
+        },
+        {
+          "refId": "E",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 12}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryE"
+        },
+        {
+          "refId": "F",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 13}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryF"
+        },
+        {
+          "refId": "G",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 14}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryG"
+        },
+        {
+          "refId": "H",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 15}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryH"
+        },
+        {
+          "refId": "I",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 2}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryI"
+        },
+        {
+          "refId": "J",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 3}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryJ"
+        },
+        {
+          "refId": "K",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 4}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryK"
+        },
+        {
+          "refId": "L",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 5}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryL"
+        },
+        {
+          "refId": "M",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 6}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryM"
+        },
+        {
+          "refId": "N",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 7}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryN"
+        },
+        {
+          "refId": "O",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 8}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryO"
+        },
+        {
+          "refId": "P",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{A, 9}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryP"
+        },
+        {
+          "refId": "Q",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 0}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryQ"
+        },
+        {
+          "refId": "R",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 1}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryR"
+        },
+        {
+          "refId": "S",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 10}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryS"
+        },
+        {
+          "refId": "T",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 11}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryT"
+        },
+        {
+          "refId": "U",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 12}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryU"
+        },
+        {
+          "refId": "V",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 13}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryV"
+        },
+        {
+          "refId": "W",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 14}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryW"
+        },
+        {
+          "refId": "X",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 15}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryX"
+        },
+        {
+          "refId": "Y",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 2}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryY"
+        },
+        {
+          "refId": "Z",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 3}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryZ"
+        },
+        {
+          "refId": "A26",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 4}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA26"
+        },
+        {
+          "refId": "A27",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 5}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA27"
+        },
+        {
+          "refId": "A28",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 6}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA28"
+        },
+        {
+          "refId": "A29",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 7}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA29"
+        },
+        {
+          "refId": "A30",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 8}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA30"
+        },
+        {
+          "refId": "A31",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{B, 9}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA31"
+        },
+        {
+          "refId": "A32",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 0}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA32"
+        },
+        {
+          "refId": "A33",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 1}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA33"
+        },
+        {
+          "refId": "A34",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 10}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA34"
+        },
+        {
+          "refId": "A35",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 11}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA35"
+        },
+        {
+          "refId": "A36",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 12}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA36"
+        },
+        {
+          "refId": "A37",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 13}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA37"
+        },
+        {
+          "refId": "A38",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 14}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA38"
+        },
+        {
+          "refId": "A39",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 15}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA39"
+        },
+        {
+          "refId": "A40",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 2}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA40"
+        },
+        {
+          "refId": "A41",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 3}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA41"
+        },
+        {
+          "refId": "A42",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 4}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA42"
+        },
+        {
+          "refId": "A43",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 5}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA43"
+        },
+        {
+          "refId": "A44",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 6}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA44"
+        },
+        {
+          "refId": "A45",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 7}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA45"
+        },
+        {
+          "refId": "A46",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 8}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA46"
+        },
+        {
+          "refId": "A47",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "partitions.record_count",
+          "dimensions": {
+            "partition_name": [
+              "{C, 9}"
+            ],
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA47"
+        }
+      ],
+      "options": {
+        "displayLabels": [
+          "name",
+          "percent"
+        ],
+        "legend": {
+          "displayMode": "list",
+          "placement": "right",
+          "showLegend": true,
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "pieType": "pie",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "text": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 17,
+      "gridPos": {
+        "x": 6,
+        "y": 7,
+        "w": 6,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "namespace": "IcebergMetadata",
+          "metricName": "snapshot.added_files_size",
+          "dimensions": {
+            "table_name": [
+              "icebergdb.metadata_table"
+            ]
+          },
+          "statistic": "Average",
+          "period": "300",
+          "matchExact": true,
+          "id": "queryA"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 18,
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 11,
+        "h": 6
+      },
+      "type": "barchart",
+      "title": "Top 10 largest partitions per files_count",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "q1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "statistic": "Average",
+          "id": "q1",
+          "expression": "SELECT AVG(\"partitions.file_count\") FROM \"IcebergMetadata\" GROUP BY partition_name ORDER BY AVG() DESC LIMIT 10",
+          "label": "Query1"
+        }
+      ],
+      "options": {
+        "groupWidth": 0.7,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "xField": ""
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 19,
+      "gridPos": {
+        "x": 11,
+        "y": 20,
+        "w": 7,
+        "h": 6
+      },
+      "type": "table",
+      "title": "Top 10 smallest partitions per files_count",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "q1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "statistic": "Average",
+          "id": "q1",
+          "expression": "SELECT AVG(\"partitions.file_count\") FROM \"IcebergMetadata\" GROUP BY partition_name ORDER BY AVG() ASC LIMIT 10",
+          "label": "Query1"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "reduce",
+          "options": {
+            "reducers": [
+              "lastNotNull"
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {},
+            "renameByName": {}
+          }
+        }
+      ],
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "inspect": false
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 20,
+      "gridPos": {
+        "x": 0,
+        "y": 26,
+        "w": 11,
+        "h": 6
+      },
+      "type": "barchart",
+      "title": "Top 10 largest partitions per record_count",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "q1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "statistic": "Average",
+          "id": "q1",
+          "expression": "SELECT AVG(\"partitions.record_count\") FROM \"IcebergMetadata\" GROUP BY partition_name ORDER BY AVG() DESC LIMIT 10",
+          "label": "Query1"
+        }
+      ],
+      "options": {
+        "groupWidth": 0.7,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "xField": ""
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 21,
+      "gridPos": {
+        "x": 11,
+        "y": 26,
+        "w": 7,
+        "h": 6
+      },
+      "type": "table",
+      "title": "Top 10 smallest partitions per record_count",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "q1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "statistic": "Average",
+          "id": "q1",
+          "expression": "SELECT AVG(\"partitions.record_count\") FROM \"IcebergMetadata\" GROUP BY partition_name ORDER BY AVG() ASC LIMIT 10",
+          "label": "Query1"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "reduce",
+          "options": {
+            "reducers": [
+              "lastNotNull"
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {},
+            "renameByName": {}
+          }
+        }
+      ],
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "inspect": false
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    }
+  ],
+  "annotations": {
+    "list": []
+  },
+  "schemaVersion": 39,
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "selected": false,
+          "text": "CloudWatch",
+          "value": "cloudwatch"
+        },
+        "hide": 0,
+        "name": "datasource",
+        "label": "Datasource",
+        "type": "datasource",
+        "query": "cloudwatch",
+        "refresh": 1,
+        "regex": "",
+        "multi": false,
+        "includeAll": false,
+        "options": []
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "editable": true
+}

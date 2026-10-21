@@ -1,0 +1,666 @@
+{
+  "id": null,
+  "uid": null,
+  "__inputs": [
+    {
+      "name": "DS_CLOUDWATCH",
+      "label": "CloudWatch",
+      "description": "CloudWatch datasource for migrated panels",
+      "type": "datasource",
+      "pluginId": "cloudwatch",
+      "pluginName": "CloudWatch"
+    }
+  ],
+  "__requires": [
+    {
+      "type": "datasource",
+      "id": "cloudwatch",
+      "name": "CloudWatch",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "piechart",
+      "name": "Pie chart",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "timeseries",
+      "name": "Time series",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "barchart",
+      "name": "Bar chart",
+      "version": ""
+    }
+  ],
+  "title": "mwaa-serverless",
+  "tags": [
+    "cloudwatch",
+    "migrated"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 8
+      },
+      "type": "piechart",
+      "title": "Workflow Runs Summary",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "m1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-2",
+          "statistic": "Sum",
+          "period": "900",
+          "id": "m1",
+          "expression": "SUM(SEARCH('MWAA/Serverless \"RunSuccess\"', 'Sum', 900))",
+          "label": "RunSuccess"
+        },
+        {
+          "refId": "m3",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-2",
+          "statistic": "Sum",
+          "period": "900",
+          "id": "m3",
+          "expression": "SUM(SEARCH('MWAA/Serverless \"TotalRuns\"', 'Sum', 900))",
+          "label": "TotalRuns",
+          "hide": true
+        },
+        {
+          "refId": "m4",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-2",
+          "statistic": "Sum",
+          "period": "900",
+          "id": "m4",
+          "expression": "m3-m1-m2",
+          "label": "Other",
+          "hide": true
+        },
+        {
+          "refId": "m2",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-2",
+          "statistic": "Sum",
+          "period": "900",
+          "id": "m2",
+          "expression": "SUM(SEARCH('MWAA/Serverless \"RunFailed\"', 'Sum', 900))",
+          "label": "RunFailed"
+        }
+      ],
+      "options": {
+        "displayLabels": [
+          "name",
+          "percent"
+        ],
+        "legend": {
+          "displayMode": "list",
+          "placement": "right",
+          "showLegend": true,
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "pieType": "pie",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "text": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "mappings": [],
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "type": "timeseries",
+      "title": "Workflow Runs Timeline",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-2",
+          "statistic": "Sum",
+          "period": "900",
+          "id": "queryA",
+          "expression": "SEARCH('MWAA/Serverless \"RunSuccess\"', 'Sum', 900)"
+        },
+        {
+          "refId": "B",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-2",
+          "statistic": "Sum",
+          "period": "900",
+          "id": "queryB",
+          "expression": "SEARCH('MWAA/Serverless \"RunFailed\"', 'Sum', 900)"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "normal"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 8
+      },
+      "type": "barchart",
+      "title": "Workflow Runs Totals",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-2",
+          "statistic": "Sum",
+          "period": "900",
+          "id": "queryA",
+          "expression": "SEARCH('MWAA/Serverless \"RunSuccess\"', 'Sum', 900)"
+        },
+        {
+          "refId": "m2",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-2",
+          "statistic": "Sum",
+          "period": "900",
+          "id": "m2",
+          "expression": "SEARCH('MWAA/Serverless \"RunFailed\"', 'Sum', 900)"
+        }
+      ],
+      "options": {
+        "groupWidth": 0.7,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "normal",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "xField": ""
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 6,
+        "h": 8
+      },
+      "type": "barchart",
+      "title": "Workflow Task Summary",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-2",
+          "statistic": "Sum",
+          "period": "900",
+          "id": "queryA",
+          "expression": "SUM(SEARCH('MWAA/Serverless \"TaskSuccess\"', 'Sum', 900))",
+          "label": "TaskSuccess"
+        },
+        {
+          "refId": "m2",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-2",
+          "statistic": "Sum",
+          "period": "900",
+          "id": "m2",
+          "expression": "SUM(SEARCH('MWAA/Serverless \"TaskFailed\"', 'Sum', 900))",
+          "label": "TaskFailed"
+        }
+      ],
+      "options": {
+        "groupWidth": 0.7,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "xField": ""
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "gridPos": {
+        "x": 6,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "type": "timeseries",
+      "title": "Workflow Task Timeline",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-2",
+          "statistic": "Sum",
+          "period": "900",
+          "id": "queryA",
+          "expression": "SEARCH('MWAA/Serverless \"TaskSuccess\"', 'Sum', 900)",
+          "label": "TaskSuccess"
+        },
+        {
+          "refId": "B",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-2",
+          "statistic": "Sum",
+          "period": "900",
+          "id": "queryB",
+          "expression": "SEARCH('MWAA/Serverless \"TaskFailed\"', 'Sum', 900)",
+          "label": "TaskFailed"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "normal"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "gridPos": {
+        "x": 18,
+        "y": 8,
+        "w": 6,
+        "h": 8
+      },
+      "type": "barchart",
+      "title": "Workflow Task Totals",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-2",
+          "statistic": "Sum",
+          "period": "900",
+          "id": "queryA",
+          "expression": "SEARCH('MWAA/Serverless \"TaskSuccess\"', 'Sum', 900)",
+          "label": "TaskSuccess"
+        },
+        {
+          "refId": "B",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-2",
+          "statistic": "Sum",
+          "period": "900",
+          "id": "queryB",
+          "expression": "SEARCH('MWAA/Serverless \"TaskFailed\"', 'Sum', 900)",
+          "label": "TaskFailed"
+        }
+      ],
+      "options": {
+        "groupWidth": 0.7,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "normal",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "xField": ""
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    }
+  ],
+  "annotations": {
+    "list": []
+  },
+  "schemaVersion": 39,
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "selected": false,
+          "text": "CloudWatch",
+          "value": "cloudwatch"
+        },
+        "hide": 0,
+        "name": "datasource",
+        "label": "Datasource",
+        "type": "datasource",
+        "query": "cloudwatch",
+        "refresh": 1,
+        "regex": "",
+        "multi": false,
+        "includeAll": false,
+        "options": []
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "editable": true
+}

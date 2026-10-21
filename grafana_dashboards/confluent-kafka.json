@@ -1,0 +1,1564 @@
+{
+  "id": null,
+  "uid": null,
+  "__inputs": [
+    {
+      "name": "DS_CLOUDWATCH",
+      "label": "CloudWatch",
+      "description": "CloudWatch datasource for migrated panels",
+      "type": "datasource",
+      "pluginId": "cloudwatch",
+      "pluginName": "CloudWatch"
+    }
+  ],
+  "__requires": [
+    {
+      "type": "datasource",
+      "id": "cloudwatch",
+      "name": "CloudWatch",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "stat",
+      "name": "Stat",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "timeseries",
+      "name": "Time series",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "gauge",
+      "name": "Gauge",
+      "version": ""
+    }
+  ],
+  "title": "confluent-kafka",
+  "tags": [
+    "cloudwatch",
+    "migrated"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 6
+      },
+      "type": "stat",
+      "title": "Total Retained Bytes",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "namespace": "ECS/ContainerMetrics/OpenTelemetry3",
+          "metricName": "confluent_kafka_server_retained_bytes",
+          "dimensions": {
+            "kafka_id": [
+              "lkc-7d51wo"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryA"
+        }
+      ],
+      "options": {
+        "colorMode": "none",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "gridPos": {
+        "x": 0,
+        "y": 17,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "Cluster Load (0.0 - 1.0)",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "m1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "namespace": "ECS/ContainerMetrics/OpenTelemetry3",
+          "metricName": "confluent_kafka_server_cluster_load_percent",
+          "dimensions": {
+            "kafka_id": [
+              "lkc-vk0r10"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "m1"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "gridPos": {
+        "x": 18,
+        "y": 6,
+        "w": 6,
+        "h": 6
+      },
+      "type": "gauge",
+      "title": "Authentication Rate",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "e1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "statistic": "Sum",
+          "id": "e1",
+          "expression": "m1/60",
+          "label": "authentication request/sec"
+        },
+        {
+          "refId": "m1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "namespace": "ECS/ContainerMetrics/OpenTelemetry3",
+          "metricName": "confluent_kafka_server_successful_authentication_count",
+          "dimensions": {
+            "kafka_id": [
+              "lkc-7d51wo"
+            ]
+          },
+          "statistic": "Sum",
+          "period": "60",
+          "matchExact": true,
+          "id": "m1",
+          "hide": true
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "mappings": [],
+          "max": 80,
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 6
+      },
+      "type": "gauge",
+      "title": "Request Count (per second)",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "e1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "statistic": "Sum",
+          "id": "e1",
+          "expression": "m1 / 60"
+        },
+        {
+          "refId": "m1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "namespace": "ECS/ContainerMetrics/OpenTelemetry3",
+          "metricName": "confluent_kafka_server_request_count",
+          "dimensions": {
+            "kafka_id": [
+              "lkc-7d51wo"
+            ]
+          },
+          "statistic": "Sum",
+          "period": "60",
+          "matchExact": true,
+          "id": "m1",
+          "hide": true
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "mappings": [],
+          "max": 15000,
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 6
+      },
+      "type": "gauge",
+      "title": "Active Connection (Count)",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "namespace": "ECS/ContainerMetrics/OpenTelemetry3",
+          "metricName": "confluent_kafka_server_active_connection_count",
+          "dimensions": {
+            "kafka_id": [
+              "lkc-7d51wo"
+            ]
+          },
+          "statistic": "Sum",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryA"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "mappings": [],
+          "max": 18000,
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 24,
+        "h": 5
+      },
+      "type": "timeseries",
+      "title": "Consumer Lag Offsets",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "q1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "statistic": "Maximum",
+          "id": "q1",
+          "expression": "SELECT MAX(confluent_kafka_server_consumer_lag_offsets) FROM SCHEMA(\"ECS/ContainerMetrics/OpenTelemetry3\", consumer_group_id,kafka_id,topic) WHERE kafka_id = 'lkc-7d51wo' GROUP BY consumer_group_id, topic ORDER BY MAX() DESC LIMIT 10"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 6,
+        "h": 6
+      },
+      "type": "gauge",
+      "title": "Total Partition Count",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "namespace": "ECS/ContainerMetrics/OpenTelemetry3",
+          "metricName": "confluent_kafka_server_partition_count",
+          "dimensions": {
+            "kafka_id": [
+              "lkc-7d51wo"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryA"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "mappings": [],
+          "max": 4500,
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 8,
+      "gridPos": {
+        "x": 12,
+        "y": 6,
+        "w": 6,
+        "h": 6
+      },
+      "type": "gauge",
+      "title": "Server Received Bytes (byte/sec)",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "e1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "statistic": "Maximum",
+          "id": "e1",
+          "expression": "m2 / 60",
+          "label": "received bytes/sec"
+        },
+        {
+          "refId": "m2",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "namespace": "ECS/ContainerMetrics/OpenTelemetry3",
+          "metricName": "confluent_kafka_server_received_bytes",
+          "dimensions": {
+            "kafka_id": [
+              "lkc-7d51wo"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "m2",
+          "hide": true
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "mappings": [],
+          "max": 180000000,
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 9,
+      "gridPos": {
+        "x": 6,
+        "y": 6,
+        "w": 6,
+        "h": 6
+      },
+      "type": "gauge",
+      "title": "Server Sent Bytes (byte/sec)",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "e1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "statistic": "Maximum",
+          "id": "e1",
+          "expression": "m1 / 60",
+          "label": "sent bytes/sec"
+        },
+        {
+          "refId": "m1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "namespace": "ECS/ContainerMetrics/OpenTelemetry3",
+          "metricName": "confluent_kafka_server_sent_bytes",
+          "dimensions": {
+            "kafka_id": [
+              "lkc-7d51wo"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "m1",
+          "hide": true
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "mappings": [],
+          "max": 60000000,
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 10,
+      "gridPos": {
+        "x": 0,
+        "y": 23,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "Server Received Bytes by Topic (bytes/sec) - Top 10",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "e1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "statistic": "Maximum",
+          "id": "e1",
+          "expression": "q1 / 60"
+        },
+        {
+          "refId": "q1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "statistic": "Maximum",
+          "id": "q1",
+          "expression": "SELECT MAX(confluent_kafka_server_received_bytes) FROM SCHEMA(\"ECS/ContainerMetrics/OpenTelemetry2\", kafka_id,topic) WHERE kafka_id = 'lkc-7d51wo' GROUP BY topic ORDER BY MAX() DESC LIMIT 10",
+          "label": "${LABEL}",
+          "hide": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 11,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 6
+      },
+      "type": "gauge",
+      "title": "Total Cluster Load",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "namespace": "ECS/ContainerMetrics/OpenTelemetry3",
+          "metricName": "confluent_kafka_server_cluster_load_percent",
+          "dimensions": {
+            "kafka_id": [
+              "lkc-vk0r10"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryA"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "mappings": [],
+          "max": 1,
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 12,
+      "gridPos": {
+        "x": 12,
+        "y": 23,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "Server Sent Bytes by Topic (bytes/sec) - Top 10",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "e1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "statistic": "Maximum",
+          "id": "e1",
+          "expression": "q1/60"
+        },
+        {
+          "refId": "q1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "statistic": "Maximum",
+          "id": "q1",
+          "expression": "SELECT MAX(confluent_kafka_server_sent_bytes) FROM SCHEMA(\"ECS/ContainerMetrics/OpenTelemetry3\", kafka_id,topic) WHERE kafka_id = 'lkc-7d51wo' GROUP BY topic ORDER BY MAX() DESC",
+          "hide": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 13,
+      "gridPos": {
+        "x": 0,
+        "y": 29,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "Received Record by Topic (records/sec) - Top 10",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "q1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "statistic": "Maximum",
+          "id": "q1",
+          "expression": "SELECT MAX(confluent_kafka_server_received_records) FROM SCHEMA(\"ECS/ContainerMetrics/OpenTelemetry3\", kafka_id,topic) WHERE kafka_id = 'lkc-7d51wo' GROUP BY topic ORDER BY MAX() DESC",
+          "label": "${LABEL}",
+          "hide": true
+        },
+        {
+          "refId": "e1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "statistic": "Maximum",
+          "id": "e1",
+          "expression": "q1/60"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 14,
+      "gridPos": {
+        "x": 12,
+        "y": 29,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "Sent Records by Topic (records/sec) - Top 10",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "q1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "statistic": "Maximum",
+          "id": "q1",
+          "expression": "SELECT MAX(confluent_kafka_server_received_bytes) FROM SCHEMA(\"ECS/ContainerMetrics/OpenTelemetry2\", kafka_id,topic) WHERE kafka_id = 'lkc-7d51wo' GROUP BY topic ORDER BY MAX() DESC LIMIT 10",
+          "label": "${LABEL}",
+          "hide": true
+        },
+        {
+          "refId": "e1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "statistic": "Maximum",
+          "id": "e1",
+          "expression": "q1 / 60"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 15,
+      "gridPos": {
+        "x": 0,
+        "y": 35,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "Connection Count by Principal - Top 10",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "q1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "statistic": "Maximum",
+          "id": "q1",
+          "expression": "SELECT MAX(confluent_kafka_server_active_connection_count) FROM SCHEMA(\"ECS/ContainerMetrics/OpenTelemetry3\", kafka_id,principal_id) WHERE kafka_id = 'lkc-7d51wo' GROUP BY principal_id ORDER BY MAX() DESC LIMIT 10",
+          "label": "${LABEL}"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 16,
+      "gridPos": {
+        "x": 0,
+        "y": 41,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "Request Count by Principal (count/sec) - Top 10",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "q1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "statistic": "Maximum",
+          "id": "q1",
+          "expression": "SELECT MAX(confluent_kafka_server_request_count) FROM SCHEMA(\"ECS/ContainerMetrics/OpenTelemetry3\", kafka_id,principal_id) WHERE kafka_id = 'lkc-7d51wo' GROUP BY principal_id ORDER BY MAX() DESC LIMIT 10",
+          "label": "${LABEL}",
+          "hide": true
+        },
+        {
+          "refId": "e1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "statistic": "Maximum",
+          "id": "e1",
+          "expression": "q1 / 60"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 17,
+      "gridPos": {
+        "x": 12,
+        "y": 35,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "Authentication Count by Principal (req/sec) - Top 10 ",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "e1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "statistic": "Maximum",
+          "id": "e1",
+          "expression": "q1/ 60"
+        },
+        {
+          "refId": "q1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "statistic": "Maximum",
+          "id": "q1",
+          "expression": "SELECT MAX(confluent_kafka_server_active_connection_count) FROM SCHEMA(\"ECS/ContainerMetrics/OpenTelemetry3\", kafka_id,principal_id) WHERE kafka_id = 'lkc-7d51wo' GROUP BY principal_id ORDER BY MAX() DESC LIMIT 10",
+          "label": "Query1",
+          "hide": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 18,
+      "gridPos": {
+        "x": 12,
+        "y": 17,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "Total Retained Bytes by Topic (bytes/sec) - Top 10",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "q1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "ap-northeast-1",
+          "statistic": "Average",
+          "id": "q1",
+          "expression": "SELECT MAX(confluent_kafka_server_received_bytes) FROM SCHEMA(\"ECS/ContainerMetrics/OpenTelemetry2\", kafka_id,topic) WHERE kafka_id = 'lkc-7d51wo' GROUP BY topic ORDER BY MAX() DESC LIMIT 10"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    }
+  ],
+  "annotations": {
+    "list": []
+  },
+  "schemaVersion": 39,
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "selected": false,
+          "text": "CloudWatch",
+          "value": "cloudwatch"
+        },
+        "hide": 0,
+        "name": "datasource",
+        "label": "Datasource",
+        "type": "datasource",
+        "query": "cloudwatch",
+        "refresh": 1,
+        "regex": "",
+        "multi": false,
+        "includeAll": false,
+        "options": []
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "editable": true
+}

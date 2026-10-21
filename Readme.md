@@ -16,14 +16,19 @@ A command-line tool written in Go that migrates AWS CloudWatch dashboards to Gra
 | `metric` | `table` | `table` |
 | `text` | - | `text` (markdown preserved) |
 | `log` | - | `logs` (query + region preserved) |
-| `alarm` | - | `alertlist` (alarm ARNs preserved) |
+| `log` | `table` / `pie` / `bar` / `gauge` / `singleValue` / `timeSeries` | `table` / `piechart` / `barchart` / `gauge` / `stat` / `timeseries` |
+| `alarm` | - | `alertlist` + CloudWatch annotation query |
 
 Additional features converted:
-- **Metric math expressions** (`SEARCH()`, arithmetic, etc.)
+- **Metric math expressions** (`SEARCH()`, arithmetic, etc.) — expressions run in the
+  code editor mode of the datasource, the metrics they reference keep their CloudWatch id
 - **Single-dot (`.`) inheritance** between metric rows
-- **Ellipsis (`...`) inheritance** for repeated metrics with different stats/dimensions
+- **Ellipsis (`...`) inheritance** — the elements after `...` overwrite the tail of the
+  previous row, exactly like the CloudWatch console writes them
 - **Stacked charts** mapped to Grafana stacking config
-- **Per-metric overrides** (stat, region, label, period, visibility)
+- **Per-metric overrides** (stat, region, label, period, visibility, axis)
+- **Left/right axis** min/max mapped to the Grafana field config
+- **Alarm annotations** of a metric widget mapped to CloudWatch annotation queries
 - **Datasource templating** variable for runtime datasource selection
 - **`__inputs` / `__requires`** sections for Grafana import compatibility
 
@@ -137,36 +142,71 @@ The migrated dashboards appear under the **CloudWatch Migrated** folder.
 
 ![CloudWatch Migrated folder in Grafana](docs/grafana-dashboard-list.png)
 
+Grafana picks up changed dashboards from disk. If you delete the output folder while Grafana
+runs, restart Grafana so it watches the new folder.
+
 To stop Grafana:
 
 ```bash
 docker compose down
 ```
 
-## Sample Dashboards
+## Community Dashboards Used For Testing
 
-The `cloudwatch-dashboards/` directory contains sample CloudWatch dashboards for testing:
+`cloudwatch-dashboards/` contains real dashboards published by the community. They are the
+input of the test suite and cover every widget and view type of CloudWatch:
 
-| File | Description |
-|---|---|
-| `comprehensive-cw.json` | All widget types: timeSeries, singleValue, gauge, pie, bar, table, text, log, alarm, stacked, math expressions, ellipsis inheritance |
-| `ec2-cw.json` | EC2 metrics with dot inheritance |
-| `ecs-cw.json` | ECS CPU and memory |
-| `eks-cw.json` | EKS ContainerInsights |
-| `lambda-cw.json` | Lambda invocations, errors, duration |
-| `rds-cw.json` | RDS CPU and connections |
+| File | Source | Covers |
+|---|---|---|
+| `network-firewall.json` | [aws-samples/aws-networkfirewall-cfn-templates](https://github.com/aws-samples/aws-networkfirewall-cfn-templates) | 60 widgets, text/metric/log, math expressions, gauge, pie, table, singleValue |
+| `cloudtrail-vpc.json` | [aws-samples/aws-management-and-governance-samples](https://github.com/aws-samples/aws-management-and-governance-samples) | 43 widgets, 33 log widgets with table/pie/bar/timeSeries views |
+| `iceberg-metadata.json` | [aws-samples/monitoring-apache-iceberg-table-metadata-layer](https://github.com/aws-samples/monitoring-apache-iceberg-table-metadata-layer) | `...` inheritance over 48 partitions, pie, bar, table |
+| `containerinsights-appmesh.json` | [aws-samples/amazon-cloudwatch-container-insights](https://github.com/aws-samples/amazon-cloudwatch-container-insights) | Container Insights metrics, text and log widgets |
+| `confluent-kafka.json` | [confluentinc/jmx-monitoring-stacks](https://github.com/confluentinc/jmx-monitoring-stacks) | 18 widgets, gauge and singleValue |
+| `mwaa-serverless.json` | [aws-samples/amazon-mwaa-examples](https://github.com/aws-samples/amazon-mwaa-examples) | `SEARCH()` math expressions, pie and bar |
+| `agones-eks.json` | [aws-samples/multi-cluster-allocation-demo-for-agones-on-eks](https://github.com/aws-samples/multi-cluster-allocation-demo-for-agones-on-eks) | `...` inheritance over three dimensions, right axis |
+| `eks-vpc-cni.json` | [aws-samples/fleet-management-on-amazon-eks-workshop](https://github.com/aws-samples/fleet-management-on-amazon-eks-workshop) | gauge with math expressions |
+| `ecr-watch-logs.json` | [porscheofficial/terraform-aws-ecr-watch](https://github.com/porscheofficial/terraform-aws-ecr-watch) | log widgets with pie and table views |
+| `comprehensive-cw.json` | written for this project | alarm widget, log widget without view, ellipsis and dot inheritance |
+
+The migrated result of every file is committed in `grafana_dashboards/`. A test keeps both
+folders in sync, so `go test ./...` fails when a dashboard is regenerated but not copied.
 
 ## How It Works
 
 1. **Parse** the CloudWatch dashboard JSON, extracting widgets and their properties
 2. **Convert** each widget to the corresponding Grafana panel type
 3. **Transform** CloudWatch metric arrays (with `.` and `...` shorthand) into explicit Grafana targets with namespace, metric name, dimensions, stat, and period
-4. **Map** math expressions to Grafana expression targets
+4. **Map** math expressions to Grafana expression targets (code editor mode, so the datasource runs them as math)
 5. **Generate** a complete Grafana dashboard JSON with templating variables, `__inputs`, `__requires`, and proper schema version
+
+## Verification
+
+The generated dashboards were checked against a real Grafana **13.2.4** instance with the
+bundled **CloudWatch datasource**:
+
+- every migrated dashboard loads without a provisioning error
+- every one of the 338 generated queries passes the validation of the CloudWatch datasource
+  (namespace, metric name, statistic, metric id, expression mode) and only fails on the AWS
+  credentials, which are not needed to convert a dashboard
+- the panel types, options, field configs and transformations of every CloudWatch view are
+  covered by `go test ./...`
+
+`internal/migrator/schema_test.go` mirrors the query model of the CloudWatch datasource
+(`grafana/grafana-cloudwatch-datasource`), so a wrong field name in a generated target fails
+the test suite.
 
 ## Limitations
 
+- **AWS credentials**: the conversion needs no credentials, but the dashboards only show data
+  when the Grafana CloudWatch datasource has credentials for the account of the dashboard
 - **Visual styling**: CloudWatch-specific colors are stripped; Grafana applies its own theme
-- **Custom widgets**: Non-standard CloudWatch widget types fall back to a generic `graph` panel
-- **Alarm panel**: Alarm ARNs are stored as tags but not directly wired to Grafana alerting rules (requires manual setup)
-- **Log queries**: CloudWatch Logs Insights queries are preserved but require a working CloudWatch datasource in Grafana to execute
+- **Custom widgets**: non-standard CloudWatch widget types fall back to a `timeseries` panel
+- **Alarm widget**: CloudWatch alarms have no list panel in Grafana. The alarm ARNs are kept in
+  the panel (`alertlist` + description) and every alarm is added as a CloudWatch annotation
+  query, so the alarm state changes show up on the charts. The alert list itself stays empty
+  because Grafana only lists its own alert rules
+- **Table view**: CloudWatch shows one row per resource, Grafana reduces every series to its
+  last value and shows one column per series. The data is the same, the orientation is not
+- **Log queries**: CloudWatch Logs Insights queries are preserved but require a working
+  CloudWatch datasource in Grafana to execute

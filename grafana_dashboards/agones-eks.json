@@ -1,0 +1,1526 @@
+{
+  "id": null,
+  "uid": null,
+  "__inputs": [
+    {
+      "name": "DS_CLOUDWATCH",
+      "label": "CloudWatch",
+      "description": "CloudWatch datasource for migrated panels",
+      "type": "datasource",
+      "pluginId": "cloudwatch",
+      "pluginName": "CloudWatch"
+    }
+  ],
+  "__requires": [
+    {
+      "type": "datasource",
+      "id": "cloudwatch",
+      "name": "CloudWatch",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "timeseries",
+      "name": "Time series",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "stat",
+      "name": "Stat",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "gauge",
+      "name": "Gauge",
+      "version": ""
+    }
+  ],
+  "title": "agones-eks",
+  "tags": [
+    "cloudwatch",
+    "migrated"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "Node CPU usage (max)",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "node_cpu_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs01"
+            ],
+            "NodeGroupName": [
+              "eks-gameserver"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryA",
+          "label": "dgs01 eks-gameserver"
+        },
+        {
+          "refId": "B",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "node_cpu_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs01"
+            ],
+            "NodeGroupName": [
+              "eks-agones-system"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryB"
+        },
+        {
+          "refId": "C",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "node_cpu_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs02"
+            ],
+            "NodeGroupName": [
+              "eks-gameserver"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryC"
+        },
+        {
+          "refId": "D",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "node_cpu_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs02"
+            ],
+            "NodeGroupName": [
+              "eks-agones-system"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryD"
+        },
+        {
+          "refId": "E",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "node_cpu_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "router"
+            ],
+            "NodeGroupName": [
+              "eks-agones-system"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryE"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 9,
+        "h": 5
+      },
+      "type": "stat",
+      "title": "Number of DGS pods",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "e1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "statistic": "Maximum",
+          "period": "60",
+          "id": "e1",
+          "expression": "m1+m2",
+          "label": "#Total"
+        },
+        {
+          "refId": "e3",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "statistic": "Maximum",
+          "id": "e3",
+          "expression": "m3+m4",
+          "label": "#Allocated"
+        },
+        {
+          "refId": "m1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "agones_fleets_replicas_count",
+          "dimensions": {
+            "ClusterName": [
+              "dgs01"
+            ],
+            "type": [
+              "total"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "m1",
+          "hide": true
+        },
+        {
+          "refId": "m2",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "agones_fleets_replicas_count",
+          "dimensions": {
+            "ClusterName": [
+              "dgs02"
+            ],
+            "type": [
+              "total"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "m2",
+          "hide": true
+        },
+        {
+          "refId": "m3",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "agones_fleets_replicas_count",
+          "dimensions": {
+            "ClusterName": [
+              "dgs01"
+            ],
+            "type": [
+              "allocated"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "m3",
+          "hide": true
+        },
+        {
+          "refId": "m4",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "agones_gameservers_count",
+          "dimensions": {
+            "ClusterName": [
+              "dgs02"
+            ],
+            "type": [
+              "Allocated"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "m4",
+          "hide": true
+        }
+      ],
+      "options": {
+        "colorMode": "none",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "gridPos": {
+        "x": 9,
+        "y": 0,
+        "w": 7,
+        "h": 5
+      },
+      "type": "gauge",
+      "title": "Allocated ratio (%)",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "e1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "statistic": "Maximum",
+          "period": "60",
+          "id": "e1",
+          "expression": "m1+m2",
+          "label": "#Total",
+          "hide": true
+        },
+        {
+          "refId": "e3",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "statistic": "Maximum",
+          "id": "e3",
+          "expression": "m3+m4",
+          "label": "#Allocated",
+          "hide": true
+        },
+        {
+          "refId": "e2",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 1,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "statistic": "Maximum",
+          "period": "60",
+          "id": "e2",
+          "expression": "(e3/e1)*100",
+          "label": "Allocated ratio"
+        },
+        {
+          "refId": "m1",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "agones_fleets_replicas_count",
+          "dimensions": {
+            "ClusterName": [
+              "dgs01"
+            ],
+            "type": [
+              "total"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "m1",
+          "hide": true
+        },
+        {
+          "refId": "m2",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "agones_fleets_replicas_count",
+          "dimensions": {
+            "ClusterName": [
+              "dgs02"
+            ],
+            "type": [
+              "total"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "m2",
+          "hide": true
+        },
+        {
+          "refId": "m3",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "agones_fleets_replicas_count",
+          "dimensions": {
+            "ClusterName": [
+              "dgs01"
+            ],
+            "type": [
+              "allocated"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "m3",
+          "hide": true
+        },
+        {
+          "refId": "m4",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "agones_gameservers_count",
+          "dimensions": {
+            "ClusterName": [
+              "dgs02"
+            ],
+            "type": [
+              "Allocated"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "m4",
+          "hide": true
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "mappings": [],
+          "max": 100,
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 5
+      },
+      "type": "timeseries",
+      "title": "Number of Nodes",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "m4",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "cluster_node_count",
+          "dimensions": {
+            "ClusterName": [
+              "dgs01"
+            ]
+          },
+          "statistic": "Average",
+          "period": "60",
+          "matchExact": true,
+          "id": "m4"
+        },
+        {
+          "refId": "m5",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "cluster_node_count",
+          "dimensions": {
+            "ClusterName": [
+              "dgs02"
+            ]
+          },
+          "statistic": "Average",
+          "period": "60",
+          "matchExact": true,
+          "id": "m5"
+        },
+        {
+          "refId": "m6",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "cluster_node_count",
+          "dimensions": {
+            "ClusterName": [
+              "router"
+            ]
+          },
+          "statistic": "Average",
+          "period": "60",
+          "matchExact": true,
+          "id": "m6"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "gridPos": {
+        "x": 0,
+        "y": 11,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_cpu_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs01"
+            ],
+            "Namespace": [
+              "agones-system"
+            ],
+            "PodName": [
+              "agones-allocator"
+            ]
+          },
+          "statistic": "Average",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryA"
+        },
+        {
+          "refId": "B",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_cpu_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs01"
+            ],
+            "Namespace": [
+              "agones-system"
+            ],
+            "PodName": [
+              "agones-controller"
+            ]
+          },
+          "statistic": "Average",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryB"
+        },
+        {
+          "refId": "C",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_cpu_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs01"
+            ],
+            "Namespace": [
+              "default"
+            ],
+            "PodName": [
+              "dgs-fleet"
+            ]
+          },
+          "statistic": "Average",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryC"
+        },
+        {
+          "refId": "D",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_cpu_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs02"
+            ],
+            "Namespace": [
+              "agones-system"
+            ],
+            "PodName": [
+              "agones-allocator"
+            ]
+          },
+          "statistic": "Average",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryD"
+        },
+        {
+          "refId": "E",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_cpu_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs02"
+            ],
+            "Namespace": [
+              "agones-system"
+            ],
+            "PodName": [
+              "agones-controller"
+            ]
+          },
+          "statistic": "Average",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryE"
+        },
+        {
+          "refId": "F",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_cpu_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs02"
+            ],
+            "Namespace": [
+              "default"
+            ],
+            "PodName": [
+              "dgs-fleet"
+            ]
+          },
+          "statistic": "Average",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryF"
+        },
+        {
+          "refId": "G",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_cpu_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "router"
+            ],
+            "Namespace": [
+              "agones-system"
+            ],
+            "PodName": [
+              "agones-allocator"
+            ]
+          },
+          "statistic": "Average",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryG"
+        },
+        {
+          "refId": "H",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_cpu_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "router"
+            ],
+            "Namespace": [
+              "agones-system"
+            ],
+            "PodName": [
+              "agones-controller"
+            ]
+          },
+          "statistic": "Average",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryH"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "gridPos": {
+        "x": 12,
+        "y": 11,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_memory_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs01"
+            ],
+            "Namespace": [
+              "agones-system"
+            ],
+            "PodName": [
+              "agones-allocator"
+            ]
+          },
+          "statistic": "Average",
+          "matchExact": true,
+          "id": "queryA"
+        },
+        {
+          "refId": "B",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_memory_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs01"
+            ],
+            "Namespace": [
+              "agones-system"
+            ],
+            "PodName": [
+              "agones-controller"
+            ]
+          },
+          "statistic": "Average",
+          "matchExact": true,
+          "id": "queryB"
+        },
+        {
+          "refId": "C",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_memory_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs01"
+            ],
+            "Namespace": [
+              "default"
+            ],
+            "PodName": [
+              "dgs-fleet"
+            ]
+          },
+          "statistic": "Average",
+          "matchExact": true,
+          "id": "queryC"
+        },
+        {
+          "refId": "D",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_memory_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs02"
+            ],
+            "Namespace": [
+              "agones-system"
+            ],
+            "PodName": [
+              "agones-allocator"
+            ]
+          },
+          "statistic": "Average",
+          "matchExact": true,
+          "id": "queryD"
+        },
+        {
+          "refId": "E",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_memory_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs02"
+            ],
+            "Namespace": [
+              "agones-system"
+            ],
+            "PodName": [
+              "agones-controller"
+            ]
+          },
+          "statistic": "Average",
+          "matchExact": true,
+          "id": "queryE"
+        },
+        {
+          "refId": "F",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_memory_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs02"
+            ],
+            "Namespace": [
+              "default"
+            ],
+            "PodName": [
+              "dgs-fleet"
+            ]
+          },
+          "statistic": "Average",
+          "matchExact": true,
+          "id": "queryF"
+        },
+        {
+          "refId": "G",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_memory_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "router"
+            ],
+            "Namespace": [
+              "agones-system"
+            ],
+            "PodName": [
+              "agones-allocator"
+            ]
+          },
+          "statistic": "Average",
+          "matchExact": true,
+          "id": "queryG"
+        },
+        {
+          "refId": "H",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "pod_memory_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "router"
+            ],
+            "Namespace": [
+              "agones-system"
+            ],
+            "PodName": [
+              "agones-controller"
+            ]
+          },
+          "statistic": "Average",
+          "matchExact": true,
+          "id": "queryH"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 12,
+        "h": 6
+      },
+      "type": "timeseries",
+      "title": "Node RAM usage (max)",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "node_memory_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs01"
+            ],
+            "NodeGroupName": [
+              "eks-gameserver"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryA"
+        },
+        {
+          "refId": "B",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "node_memory_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs01"
+            ],
+            "NodeGroupName": [
+              "eks-agones-system"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryB"
+        },
+        {
+          "refId": "C",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "node_memory_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs02"
+            ],
+            "NodeGroupName": [
+              "eks-gameserver"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryC"
+        },
+        {
+          "refId": "D",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "node_memory_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "dgs02"
+            ],
+            "NodeGroupName": [
+              "eks-agones-system"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryD"
+        },
+        {
+          "refId": "E",
+          "queryMode": "Metrics",
+          "metricQueryType": 0,
+          "metricEditorMode": 0,
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-west-2",
+          "namespace": "ContainerInsights",
+          "metricName": "node_memory_utilization",
+          "dimensions": {
+            "ClusterName": [
+              "router"
+            ],
+            "NodeGroupName": [
+              "eks-agones-system"
+            ]
+          },
+          "statistic": "Maximum",
+          "period": "60",
+          "matchExact": true,
+          "id": "queryE"
+        }
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    }
+  ],
+  "annotations": {
+    "list": []
+  },
+  "schemaVersion": 39,
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "selected": false,
+          "text": "CloudWatch",
+          "value": "cloudwatch"
+        },
+        "hide": 0,
+        "name": "datasource",
+        "label": "Datasource",
+        "type": "datasource",
+        "query": "cloudwatch",
+        "refresh": 1,
+        "regex": "",
+        "multi": false,
+        "includeAll": false,
+        "options": []
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "editable": true
+}

@@ -13,6 +13,12 @@
   ],
   "__requires": [
     {
+      "type": "datasource",
+      "id": "cloudwatch",
+      "name": "CloudWatch",
+      "version": ""
+    },
+    {
       "type": "panel",
       "id": "timeseries",
       "name": "Time series",
@@ -68,6 +74,10 @@
     }
   ],
   "title": "comprehensive-cw",
+  "tags": [
+    "cloudwatch",
+    "migrated"
+  ],
   "panels": [
     {
       "id": 1,
@@ -106,7 +116,52 @@
           "matchExact": true,
           "id": "queryA"
         }
-      ]
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
     },
     {
       "id": 2,
@@ -145,7 +200,35 @@
           "matchExact": true,
           "id": "queryA"
         }
-      ]
+      ],
+      "options": {
+        "colorMode": "none",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
     },
     {
       "id": 3,
@@ -184,7 +267,36 @@
           "matchExact": true,
           "id": "queryA"
         }
-      ]
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
     },
     {
       "id": 4,
@@ -245,7 +357,49 @@
           "matchExact": true,
           "id": "queryB"
         }
-      ]
+      ],
+      "options": {
+        "displayLabels": [
+          "name",
+          "percent"
+        ],
+        "legend": {
+          "displayMode": "list",
+          "placement": "right",
+          "showLegend": true,
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "pieType": "pie",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "text": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
     },
     {
       "id": 5,
@@ -328,7 +482,49 @@
           "matchExact": true,
           "id": "queryC"
         }
-      ]
+      ],
+      "options": {
+        "groupWidth": 0.7,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "xField": ""
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
     },
     {
       "id": 6,
@@ -367,7 +563,54 @@
           "matchExact": true,
           "id": "m1"
         }
-      ]
+      ],
+      "transformations": [
+        {
+          "id": "reduce",
+          "options": {
+            "reducers": [
+              "lastNotNull"
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {},
+            "renameByName": {}
+          }
+        }
+      ],
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "inspect": false
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
     },
     {
       "id": 7,
@@ -451,14 +694,48 @@
           "id": "queryC"
         }
       ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
       "fieldConfig": {
         "defaults": {
           "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
             "stacking": {
               "group": "A",
               "mode": "normal"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
             }
-          }
+          },
+          "mappings": [],
+          "unit": "short"
         },
         "overrides": []
       }
@@ -482,13 +759,13 @@
           "refId": "e1",
           "queryMode": "Metrics",
           "metricQueryType": 0,
-          "metricEditorMode": 0,
+          "metricEditorMode": 1,
           "datasource": {
             "type": "cloudwatch",
             "uid": "$datasource"
           },
           "region": "us-east-1",
-          "namespace": "",
+          "statistic": "Sum",
           "id": "e1",
           "expression": "m1/60",
           "label": "TPS"
@@ -516,7 +793,52 @@
           "id": "m1",
           "hide": true
         }
-      ]
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
     },
     {
       "id": 9,
@@ -611,7 +933,52 @@
           "id": "queryC",
           "label": "p99"
         }
-      ]
+      ],
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
     },
     {
       "id": 10,
@@ -624,6 +991,10 @@
       "type": "text",
       "title": "Dashboard Description",
       "options": {
+        "code": {
+          "language": "markdown",
+          "showLineNumbers": false
+        },
         "content": "# Dashboard Info\nThis is a **comprehensive** test dashboard covering all CloudWatch widget types.\n\n- EC2 metrics\n- Lambda metrics\n- API Gateway metrics",
         "mode": "markdown"
       }
@@ -636,7 +1007,7 @@
         "w": 24,
         "h": 8
       },
-      "type": "logs",
+      "type": "table",
       "title": "Lambda Logs",
       "datasource": {
         "type": "cloudwatch",
@@ -651,11 +1022,37 @@
             "uid": "$datasource"
           },
           "region": "us-east-1",
-          "namespace": "",
-          "id": "queryA",
+          "id": "A",
           "expression": "SOURCE '/aws/lambda/my-function' | fields @timestamp, @message | sort @timestamp desc | limit 100"
         }
-      ]
+      ],
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "inspect": false
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
     },
     {
       "id": 12,
@@ -663,14 +1060,63 @@
         "x": 0,
         "y": 41,
         "w": 24,
+        "h": 8
+      },
+      "type": "logs",
+      "title": "Lambda Logs (raw)",
+      "datasource": {
+        "type": "cloudwatch",
+        "uid": "$datasource"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryMode": "Logs",
+          "datasource": {
+            "type": "cloudwatch",
+            "uid": "$datasource"
+          },
+          "region": "us-east-1",
+          "id": "A",
+          "expression": "SOURCE '/aws/lambda/my-function' | fields @timestamp, @message | sort @timestamp desc | limit 100"
+        }
+      ],
+      "options": {
+        "dedupStrategy": "none",
+        "enableLogDetails": true,
+        "prettifyLogMessage": false,
+        "showCommonLabels": false,
+        "showLabels": false,
+        "showTime": true,
+        "sortOrder": "Descending",
+        "wrapLogMessage": false
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 13,
+      "gridPos": {
+        "x": 0,
+        "y": 49,
+        "w": 24,
         "h": 4
       },
       "type": "alertlist",
       "title": "Active Alarms",
+      "description": "CloudWatch alarms: arn:aws:cloudwatch:us-east-1:123456789012:alarm:HighCPU, arn:aws:cloudwatch:us-east-1:123456789012:alarm:HighMemory",
       "options": {
         "alertName": "",
         "dashboardAlerts": false,
         "maxItems": 2,
+        "showInstant": true,
+        "sortOrder": 1,
+        "stateFilter": {},
         "tags": [
           "arn:aws:cloudwatch:us-east-1:123456789012:alarm:HighCPU",
           "arn:aws:cloudwatch:us-east-1:123456789012:alarm:HighMemory"
@@ -678,17 +1124,61 @@
       }
     }
   ],
+  "annotations": {
+    "list": [
+      {
+        "name": "HighCPU",
+        "datasource": {
+          "type": "cloudwatch",
+          "uid": "$datasource"
+        },
+        "enable": true,
+        "iconColor": "rgba(255, 96, 96, 1)",
+        "target": {
+          "queryMode": "Annotations",
+          "refId": "annotationQuery",
+          "region": "us-east-1",
+          "statistic": "Average",
+          "prefixMatching": true,
+          "alarmNamePrefix": "HighCPU"
+        }
+      },
+      {
+        "name": "HighMemory",
+        "datasource": {
+          "type": "cloudwatch",
+          "uid": "$datasource"
+        },
+        "enable": true,
+        "iconColor": "rgba(255, 96, 96, 1)",
+        "target": {
+          "queryMode": "Annotations",
+          "refId": "annotationQuery",
+          "region": "us-east-1",
+          "statistic": "Average",
+          "prefixMatching": true,
+          "alarmNamePrefix": "HighMemory"
+        }
+      }
+    ]
+  },
   "schemaVersion": 39,
   "templating": {
     "list": [
       {
-        "current": {},
+        "current": {
+          "selected": false,
+          "text": "CloudWatch",
+          "value": "cloudwatch"
+        },
+        "hide": 0,
         "name": "datasource",
         "label": "Datasource",
         "type": "datasource",
         "query": "cloudwatch",
         "refresh": 1,
         "regex": "",
+        "multi": false,
         "includeAll": false,
         "options": []
       }

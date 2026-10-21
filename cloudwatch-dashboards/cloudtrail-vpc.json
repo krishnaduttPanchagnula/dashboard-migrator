@@ -1,0 +1,830 @@
+{
+  "widgets": [
+    {
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 24,
+      "height": 2,
+      "properties": {
+        "markdown": "# \ud83d\udd10 CloudWatch Dashboard for CloudTrail & VPC Flow Logs \u2014 CloudWatch Unified Data Store (Standard Format)\n\n**Data Sources:** `aws_cloudtrail` + `amazon_vpc` (auto-discovered via @data_source_name)\n\nThis dashboard provides near-real-time security visibility using standard AWS log formats via CloudWatch Unified Data Store data sources."
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 2,
+      "width": 24,
+      "height": 1,
+      "properties": {
+        "markdown": "## \ud83d\udea8 Security Overview"
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 3,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udcc8 Error Rate Trend Over Time",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields @timestamp, errorCode | filter ispresent(errorCode) | stats count(*) as ErrorCount by bin(5m) | sort @timestamp asc",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "timeSeries",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 12,
+      "y": 3,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udea8 Top Error Codes (Unauthorized / Access Denied)",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields @timestamp, errorCode, errorMessage, userIdentity.arn, eventName, sourceIPAddress, recipientAccountId, awsRegion | filter ispresent(errorCode) | filter errorCode in [\"AccessDenied\", \"UnauthorizedAccess\", \"Client.UnauthorizedAccess\", \"AccessDeniedException\", \"AuthFailure\"] | stats count(*) as ErrorCount by errorCode, eventName, recipientAccountId, awsRegion | sort ErrorCount desc | limit 50",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "table",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 9,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "\ud83e\udd67 User Identity Types",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields userIdentity.type | stats count(*) as Count by userIdentity.type",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "pie",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 8,
+      "y": 9,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "\ud83e\udd67 VPC Flow Actions",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"flow\"] | filterIndex @data_source_name in [\"amazon_vpc\"]|\n fields action | stats count(*) as Count by action",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "pie",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 16,
+      "y": 9,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udd10 Root Account Activity",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields @timestamp, eventName, sourceIPAddress, recipientAccountId, awsRegion | filter userIdentity.type = \"Root\" | sort @timestamp desc | limit 50",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "table",
+        "stacked": false
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 15,
+      "width": 24,
+      "height": 1,
+      "properties": {
+        "markdown": "## \ud83d\udd17 Correlated Security Insights \u2014 CloudTrail + VPC Flow Logs"
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 16,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\u26a0\ufe0f Suspicious IPs: API Errors",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields sourceIPAddress as IP, eventName, errorCode, recipientAccountId, awsRegion | filter ispresent(errorCode) | filter sourceIPAddress not like /^(10\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.|192\\.168\\.)/ | stats count(*) as ErrorCount by IP, recipientAccountId, awsRegion | sort ErrorCount desc | limit 50",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "table",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 12,
+      "y": 16,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\u26a0\ufe0f IPs with Network REJECT",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"flow\"] | filterIndex @data_source_name in [\"amazon_vpc\"]|\n fields srcAddr as IP, dstPort, action | filter action = \"REJECT\" | filter srcAddr not like /^(10\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.|192\\.168\\.)/ | stats count(*) as RejectCount by IP, dstPort | sort RejectCount desc | limit 50",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "table",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 22,
+      "width": 24,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udd17 Cross-Reference: External IPs in CloudTrail Logs",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields sourceIPAddress as IP, userIdentity.arn, eventName, errorCode, recipientAccountId, awsRegion | filter sourceIPAddress not like /^(10\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.|192\\.168\\.)/ | filter sourceIPAddress not like /amazonaws\\.com/ | stats count(*) as APICount, count(errorCode) as ErrorCount by IP, recipientAccountId, awsRegion | sort APICount desc | limit 50",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "table",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 28,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udcc8 API Activity Timeline",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields @timestamp | stats count(*) as Events by bin(10m) | sort @timestamp asc",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "timeSeries",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 12,
+      "y": 28,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udcc8 Network Traffic Timeline",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"flow\"] | filterIndex @data_source_name in [\"amazon_vpc\"]|\n fields @timestamp, action | stats count(*) as FlowCount by bin(10m), action | sort @timestamp asc",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "timeSeries",
+        "stacked": true
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 34,
+      "width": 24,
+      "height": 1,
+      "properties": {
+        "markdown": "## \ud83c\udf10 Network Security \u2014 Network Activity Analysis"
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 35,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udeab Top Blocked Network Connections",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"flow\"] | filterIndex @data_source_name in [\"amazon_vpc\"]|\n fields srcAddr, dstAddr, dstPort, protocol, bytes | filter action = \"REJECT\" | stats count(*) as BlockedCount, sum(bytes) as TotalBytes by srcAddr, dstAddr | sort BlockedCount desc | limit 50",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "table",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 12,
+      "y": 35,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udcca Top Destination Ports",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"flow\"] | filterIndex @data_source_name in [\"amazon_vpc\"]|\n fields dstPort | filter ispresent(dstPort) | stats count(*) as HitCount by dstPort | sort HitCount desc | limit 10",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "bar",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 41,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udcc9 Network Traffic Bytes Over Time",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"flow\"] | filterIndex @data_source_name in [\"amazon_vpc\"]|\n fields @timestamp, bytes, action | stats sum(bytes) as TotalBytes by bin(10m), action | sort @timestamp asc",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "timeSeries",
+        "stacked": true
+      }
+    },
+    {
+      "type": "log",
+      "x": 12,
+      "y": 41,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udd0d Top External Source IPs",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"flow\"] | filterIndex @data_source_name in [\"amazon_vpc\"]|\n fields srcAddr, action, bytes | filter srcAddr not like /^(10\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.|192\\.168\\.)/ | filter ispresent(srcAddr) | stats count(*) as ConnectionCount, sum(bytes) as TotalBytes by srcAddr, action | sort ConnectionCount desc | limit 50",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "table",
+        "stacked": false
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 47,
+      "width": 24,
+      "height": 1,
+      "properties": {
+        "markdown": "## \ud83d\udd11 Identity & Access Management"
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 48,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udd11 IAM Privilege Escalation Indicators",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields @timestamp, eventName, eventSource, userIdentity.arn, sourceIPAddress, recipientAccountId, awsRegion | filter eventSource in [\"iam.amazonaws.com\", \"sts.amazonaws.com\"] | filter eventName in [\"CreateUser\", \"AttachUserPolicy\", \"AttachRolePolicy\", \"PutUserPolicy\", \"PutRolePolicy\", \"CreateAccessKey\", \"CreateLoginProfile\", \"AssumeRole\", \"AssumeRoleWithSAML\", \"AssumeRoleWithWebIdentity\", \"UpdateAssumeRolePolicy\", \"CreateRole\", \"AddUserToGroup\", \"DeactivateMFADevice\", \"DeleteVirtualMFADevice\", \"PutGroupPolicy\"] | stats count(*) as EventCount by eventName, userIdentity.arn, recipientAccountId, awsRegion | sort EventCount desc | limit 50",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "table",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 12,
+      "y": 48,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udcca Top API Calls",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields eventName | stats count(*) as CallCount by eventName | sort CallCount desc | limit 10",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "bar",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 54,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udee1\ufe0f Authentication Events",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields @timestamp, userIdentity.arn, sourceIPAddress, errorCode, recipientAccountId, awsRegion | filter eventName = \"ConsoleLogin\" | stats count(*) as LoginCount by errorCode, userIdentity.arn, recipientAccountId, awsRegion | sort LoginCount desc | limit 50",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "table",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 12,
+      "y": 54,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udcc8 Authentication Attempts Over Time",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields @timestamp, errorCode | filter eventName = \"ConsoleLogin\" | stats count(*) as LoginAttempts by bin(30m), errorCode | sort @timestamp asc",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "timeSeries",
+        "stacked": true
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 60,
+      "width": 24,
+      "height": 1,
+      "properties": {
+        "markdown": "## \ud83d\udcca Activity Distribution & Analysis"
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 61,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83c\udf10 Top Source IPs by Activity Volume",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields sourceIPAddress, eventName, userIdentity.type, recipientAccountId, awsRegion | filter ispresent(sourceIPAddress) | filter sourceIPAddress not like /^(10\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.|192\\.168\\.)/ | stats count(*) as ActivityCount by sourceIPAddress, recipientAccountId, awsRegion | sort ActivityCount desc | limit 50",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "table",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 12,
+      "y": 61,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83e\udd67 Events by Event Type",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields eventType | stats count(*) as Count by eventType | sort Count desc",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "pie",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 67,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udcc8 Activity Trend by Event Source",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields @timestamp, eventSource | filter ispresent(eventSource) | stats count(*) as EventCount by bin(1h), eventSource | sort @timestamp asc | limit 200",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "timeSeries",
+        "stacked": true
+      }
+    },
+    {
+      "type": "log",
+      "x": 12,
+      "y": 67,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83c\udf0d Events by Region",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields awsRegion | stats count(*) as EventCount by awsRegion | sort EventCount desc | limit 10",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "pie",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 73,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83e\udd67 Top Services",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields eventSource | stats count(*) as Count by eventSource | sort Count desc | limit 8",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "pie",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 12,
+      "y": 73,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udcca Read vs Write API Calls",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields readOnly | stats count(*) as CallCount by readOnly | sort CallCount desc",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "bar",
+        "stacked": false
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 79,
+      "width": 24,
+      "height": 1,
+      "properties": {
+        "markdown": "## \ud83d\udd0d Detailed Security Events Timeline"
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 80,
+      "width": 24,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udd10 Security Events Timeline \u2014 Errors & Access Denied",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields @timestamp, eventName, errorCode, errorMessage, userIdentity.arn, sourceIPAddress, recipientAccountId, awsRegion | filter ispresent(errorCode) | sort @timestamp desc | limit 50",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "table",
+        "stacked": false
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 86,
+      "width": 24,
+      "height": 1,
+      "properties": {
+        "markdown": "## \ud83d\udd12 MFA Monitoring"
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 87,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\u26a0\ufe0f MFA Device Changes (Disable / Delete / Deactivate)",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields @timestamp, eventName, userIdentity.arn, sourceIPAddress, recipientAccountId, awsRegion\n| filter eventName in [\"DeactivateMFADevice\", \"DeleteVirtualMFADevice\", \"DisableOrganizationsRootSessions\", \"EnableMFADevice\"]\n| stats count(*) as EventCount by eventName, userIdentity.arn, recipientAccountId, awsRegion\n| sort EventCount desc\n| limit 20",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "table",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 12,
+      "y": 87,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udcc8 MFA Change Events Over Time",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields @timestamp, eventName\n| filter eventName in [\"DeactivateMFADevice\", \"DeleteVirtualMFADevice\", \"EnableMFADevice\", \"CreateVirtualMFADevice\"]\n| stats count(*) as EventCount by bin(1h), eventName\n| sort @timestamp asc",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "timeSeries",
+        "stacked": true
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 93,
+      "width": 24,
+      "height": 1,
+      "properties": {
+        "markdown": "## \ud83d\udce6 S3 & Data Exfiltration Indicators"
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 94,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udea8 S3 Bucket Policy / ACL Changes (Public Exposure Risk)",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields @timestamp, eventName, userIdentity.arn, requestParameters.bucketName, sourceIPAddress, recipientAccountId, awsRegion\n| filter eventSource = \"s3.amazonaws.com\"\n| filter eventName in [\"PutBucketPolicy\", \"PutBucketAcl\", \"DeleteBucketPolicy\", \"PutBucketPublicAccessBlock\", \"DeleteBucketPublicAccessBlock\"]\n| stats count(*) as EventCount by eventName, requestParameters.bucketName, userIdentity.arn, recipientAccountId, awsRegion\n| sort EventCount desc\n| limit 20",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "table",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 12,
+      "y": 94,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udd04 S3 Replication Configuration Changes",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields @timestamp, eventName, userIdentity.arn, requestParameters.bucketName, sourceIPAddress, recipientAccountId, awsRegion\n| filter eventSource = \"s3.amazonaws.com\"\n| filter eventName in [\"PutBucketReplication\", \"DeleteBucketReplication\"]\n| stats count(*) as EventCount by eventName, requestParameters.bucketName, userIdentity.arn, recipientAccountId, awsRegion\n| sort EventCount desc\n| limit 20",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "table",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 100,
+      "width": 24,
+      "height": 6,
+      "properties": {
+        "title": "\ud83d\udcca S3 GetObject Spikes from External IPs (Data Events Required)",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"data\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n fields @timestamp, eventName, sourceIPAddress, requestParameters.bucketName, userIdentity.arn, recipientAccountId, awsRegion\n| filter eventSource = \"s3.amazonaws.com\"\n| filter eventName = \"GetObject\"\n| filter sourceIPAddress not like /^(10\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.|192\\.168\\.)/\n| stats count(*) as GetCount by sourceIPAddress, requestParameters.bucketName, recipientAccountId, awsRegion\n| sort GetCount desc\n| limit 20",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "table",
+        "stacked": false
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 106,
+      "width": 24,
+      "height": 1,
+      "properties": {
+        "markdown": "## \ud83d\udcca Security Summary Counters"
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 107,
+      "width": 8,
+      "height": 4,
+      "properties": {
+        "title": "\ud83d\udd22 Total Distinct Source IPs (Errors)",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n filter ispresent(errorCode)\n| stats count_distinct(sourceIPAddress) as DistinctIPs",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "table",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 8,
+      "y": 107,
+      "width": 8,
+      "height": 4,
+      "properties": {
+        "title": "\ud83d\udd22 Total Error Events",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n filter ispresent(errorCode)\n| stats count(*) as TotalErrors, count_distinct(eventName) as DistinctAPIs, count_distinct(userIdentity.arn) as DistinctIdentities",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "table",
+        "stacked": false
+      }
+    },
+    {
+      "type": "log",
+      "x": 16,
+      "y": 107,
+      "width": 8,
+      "height": 4,
+      "properties": {
+        "title": "\ud83d\udd22 Total Distinct External IPs (All Activity)",
+        "query": "SOURCE logGroups() | filterIndex @data_source_type in [\"management\"] | filterIndex @data_source_name in [\"aws_cloudtrail\"]|\n filter sourceIPAddress not like /^(10\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.|192\\.168\\.)/\n| filter sourceIPAddress not like /amazonaws\\.com/\n| stats count_distinct(sourceIPAddress) as DistinctExternalIPs, count(*) as TotalEvents",
+        "queryBy": "logGroupName",
+        "logGroupPrefixes": {
+          "logClass": "STANDARD",
+          "logGroupPrefix": [],
+          "accountIds": [
+            "All"
+          ]
+        },
+        "region": "us-east-1",
+        "view": "table",
+        "stacked": false
+      }
+    }
+  ]
+}

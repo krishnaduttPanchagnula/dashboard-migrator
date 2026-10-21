@@ -124,8 +124,8 @@ func TestConvert_WidgetTypeText(t *testing.T) {
 	if g.Panels[0].Type != "text" {
 		t.Errorf("expected panel type 'text', got %s", g.Panels[0].Type)
 	}
-	if g.Panels[0].Title != "Text Panel" {
-		t.Errorf("expected title 'Text Panel', got %s", g.Panels[0].Title)
+	if g.Panels[0].Title != "" {
+		t.Errorf("expected empty title for widget without title, got %s", g.Panels[0].Title)
 	}
 }
 
@@ -148,8 +148,8 @@ func TestConvert_WidgetTypeAlarm(t *testing.T) {
 func TestConvert_WidgetTypeUnknownFallback(t *testing.T) {
 	cw := `{"widgets":[{"type":"explorer","x":0,"y":0,"width":12,"height":6}]}`
 	g := mustConvert(t, cw, "unknown-test")
-	if g.Panels[0].Type != "graph" {
-		t.Errorf("expected fallback panel type 'graph', got %s", g.Panels[0].Type)
+	if g.Panels[0].Type != "timeseries" {
+		t.Errorf("expected fallback panel type 'timeseries', got %s", g.Panels[0].Type)
 	}
 }
 
@@ -436,8 +436,8 @@ func TestConvert_TitleFallbackWhenMissing(t *testing.T) {
 		}]
 	}`
 	g := mustConvert(t, cw, "fallback-title")
-	if g.Panels[0].Title != "Panel 1" {
-		t.Errorf("expected 'Panel 1', got %s", g.Panels[0].Title)
+	if g.Panels[0].Title != "" {
+		t.Errorf("expected empty title, got %s", g.Panels[0].Title)
 	}
 }
 
@@ -681,9 +681,10 @@ func TestConvert_MathExpression(t *testing.T) {
 	if expr.Region != "us-east-2" {
 		t.Errorf("region: expected us-east-2, got %s", expr.Region)
 	}
-	// Expression targets should NOT have a statistic
-	if expr.Statistic != "" {
-		t.Errorf("expression target should have no statistic, got %s", expr.Statistic)
+	// The datasource rejects queries without a statistic, so expressions keep
+	// the statistic of the widget.
+	if expr.Statistic != "Sum" {
+		t.Errorf("expression target statistic: expected Sum, got %s", expr.Statistic)
 	}
 
 	// Regular metric target (hidden, used by expression)
@@ -915,7 +916,7 @@ func TestConvert_DefaultsAppliedFromWidgetProperties(t *testing.T) {
 	}
 }
 
-func TestConvert_DefaultStatNotAppliedToExpressions(t *testing.T) {
+func TestConvert_DefaultStatAppliedToExpressions(t *testing.T) {
 	cw := `{
 		"widgets": [{
 			"type": "metric", "x":0,"y":0,"width":12,"height":6,
@@ -930,8 +931,8 @@ func TestConvert_DefaultStatNotAppliedToExpressions(t *testing.T) {
 	}`
 	g := mustConvert(t, cw, "no-stat-on-expr")
 	expr := g.Panels[0].Targets[0]
-	if expr.Statistic != "" {
-		t.Errorf("expression should have no statistic, got %s", expr.Statistic)
+	if expr.Statistic != "Sum" {
+		t.Errorf("expression should carry the widget statistic, got %s", expr.Statistic)
 	}
 	metric := g.Panels[0].Targets[1]
 	if metric.Statistic != "Sum" {
@@ -1323,10 +1324,10 @@ func TestConvert_FullDashboard(t *testing.T) {
 		t.Errorf("panel 2 target 2 stat: expected p99, got %s", p2.Targets[2].Statistic)
 	}
 
-	// Panel 3: ECS - no title → fallback
+	// Panel 3: ECS - no title → empty title (CloudWatch renders no title either)
 	p3 := g.Panels[2]
-	if p3.Title != "Panel 3" {
-		t.Errorf("panel 3 title: expected 'Panel 3', got %s", p3.Title)
+	if p3.Title != "" {
+		t.Errorf("panel 3 title: expected '', got %s", p3.Title)
 	}
 
 	// Panel 4: table view
@@ -1410,7 +1411,6 @@ func TestPanelTypeDisplayName(t *testing.T) {
 		{"text", "Text"},
 		{"logs", "Logs"},
 		{"alertlist", "Alert list"},
-		{"graph", "Graph (old)"},
 		{"custom", "custom"},
 	}
 	for _, c := range cases {
@@ -1628,8 +1628,8 @@ func TestConvert_TextWidgetNoTitle(t *testing.T) {
 		}]
 	}`
 	g := mustConvert(t, cw, "text-no-title")
-	if g.Panels[0].Title != "Text Panel" {
-		t.Errorf("expected fallback title 'Text Panel', got %s", g.Panels[0].Title)
+	if g.Panels[0].Title != "" {
+		t.Errorf("expected empty title, got %s", g.Panels[0].Title)
 	}
 }
 
@@ -1757,8 +1757,17 @@ func TestConvert_NotStackedNoFieldConfig(t *testing.T) {
 		}]
 	}`
 	g := mustConvert(t, cw, "not-stacked")
-	if g.Panels[0].FieldConfig != nil {
-		t.Error("expected no fieldConfig for non-stacked panel")
+	defaults, ok := g.Panels[0].FieldConfig["defaults"].(map[string]interface{})
+	if !ok {
+		t.Fatal("expected fieldConfig defaults")
+	}
+	custom, ok := defaults["custom"].(map[string]interface{})
+	if !ok {
+		t.Fatal("expected custom field config")
+	}
+	stacking, ok := custom["stacking"].(map[string]interface{})
+	if !ok || stacking["mode"] != "none" {
+		t.Errorf("expected stacking mode none, got %v", custom["stacking"])
 	}
 }
 

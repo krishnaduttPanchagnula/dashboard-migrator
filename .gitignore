@@ -1,0 +1,4 @@
+bin/
+dm
+grafana-*.json
+*.tar.gz

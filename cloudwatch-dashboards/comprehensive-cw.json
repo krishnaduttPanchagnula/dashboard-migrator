@@ -188,9 +188,21 @@
       }
     },
     {
-      "type": "alarm",
+      "type": "log",
       "x": 0,
       "y": 41,
+      "width": 24,
+      "height": 8,
+      "properties": {
+        "query": "SOURCE '/aws/lambda/my-function' | fields @timestamp, @message | sort @timestamp desc | limit 100",
+        "region": "us-east-1",
+        "title": "Lambda Logs (raw)"
+      }
+    },
+    {
+      "type": "alarm",
+      "x": 0,
+      "y": 49,
       "width": 24,
       "height": 4,
       "properties": {

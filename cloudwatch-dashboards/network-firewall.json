@@ -1,0 +1,1282 @@
+{
+  "widgets": [
+    {
+      "height": 2,
+      "width": 24,
+      "y": 0,
+      "x": 0,
+      "type": "text",
+      "properties": {
+        "markdown": "# Overview\n[button:primary:Firewall Console](https://us-east-1.console.aws.amazon.com/vpc/home?region=us-east-1#NetworkFirewallDetails:arn=arn_aws_network-firewall_us-east-1_123456789012_firewall~sample-firewallname) [button:Troubleshooting](https://docs.aws.amazon.com/network-firewall/latest/developerguide/troubleshooting.html) [button:re&#58;Post](https://repost.aws/search/content?globalSearch=network%20firewall)",
+        "background": "transparent"
+      }
+    },
+    {
+      "height": 1,
+      "width": 24,
+      "y": 2,
+      "x": 0,
+      "type": "text",
+      "properties": {
+        "markdown": "# Firewall Endpoints",
+        "background": "transparent"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 3,
+      "x": 0,
+      "type": "metric",
+      "properties": {
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH(' Namespace=\"AWS/PrivateLinkEndpoints\" sample-subnet-query-string', 'Sum', 300)",
+              "label": "sample-prop-dim-vpc-endpoint-id  sample-prop-metricname",
+              "id": "e1",
+              "region": "us-east-1"
+            }
+          ]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 300,
+        "title": "Firewall Endpoint ENI (GWLBe/VPCe) Metrics",
+        "legend": {
+          "position": "bottom"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 3,
+      "x": 6,
+      "type": "metric",
+      "properties": {
+        "metrics": [
+          [
+            {
+              "expression": "((m1/300)/.008)",
+              "label": "sample-prop-dim-vpc-endpoint-id",
+              "id": "e1",
+              "period": 300,
+              "stat": "Sum",
+              "region": "us-east-1"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('Namespace=\"AWS/PrivateLinkEndpoints\" sample-subnet-query-string MetricName=\"BytesProcessed\"', 'Sum', 300)",
+              "label": "Expression1",
+              "id": "m1",
+              "region": "us-east-1",
+              "visible": false
+            }
+          ]
+        ],
+        "view": "gauge",
+        "stacked": true,
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 60,
+        "title": "Per Endpoint Utilization Gbps",
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100000000000
+          }
+        },
+        "setPeriodToTimeRange": false,
+        "sparkline": true,
+        "trend": true
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 3,
+      "x": 12,
+      "type": "metric",
+      "properties": {
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('Namespace=\"AWS/PrivateLinkEndpoints\" sample-subnet-query-string MetricName=\"ActiveConnections\"', 'Sum', 300)",
+              "label": "sample-prop-dim-vpc-endpoint-id  sample-prop-metricname",
+              "id": "m1",
+              "region": "us-east-1",
+              "visible": true
+            }
+          ]
+        ],
+        "sparkline": true,
+        "view": "singleValue",
+        "region": "us-east-1",
+        "period": 300,
+        "stat": "Sum",
+        "title": "ActiveConnections"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 3,
+      "x": 18,
+      "type": "metric",
+      "properties": {
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('Namespace=\"AWS/PrivateLinkEndpoints\" sample-subnet-query-string MetricName=\"BytesProcessed\"', 'Sum', 300)",
+              "label": "sample-prop-dim-vpc-endpoint-id  sample-prop-metricname",
+              "id": "m2",
+              "region": "us-east-1",
+              "visible": true
+            }
+          ]
+        ],
+        "sparkline": true,
+        "view": "singleValue",
+        "region": "us-east-1",
+        "period": 300,
+        "stat": "Sum",
+        "title": "BytesProcessed"
+      }
+    },
+    {
+      "height": 1,
+      "width": 24,
+      "y": 10,
+      "x": 0,
+      "type": "text",
+      "properties": {
+        "markdown": "# Firewall Engines",
+        "background": "transparent"
+      }
+    },
+    {
+      "height": 1,
+      "width": 24,
+      "y": 11,
+      "x": 0,
+      "type": "text",
+      "properties": {
+        "markdown": "## Stateless",
+        "background": "transparent"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 12,
+      "x": 0,
+      "type": "metric",
+      "properties": {
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('Namespace=\"AWS/NetworkFirewall\" FirewallName=\"sample-firewallname\" Engine=\"Stateless\"', 'Sum')",
+              "label": "",
+              "id": "e1",
+              "region": "us-east-1"
+            }
+          ]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 300,
+        "title": "Stateless Engine Metrics",
+        "legend": {
+          "position": "bottom"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 12,
+      "x": 6,
+      "type": "metric",
+      "properties": {
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('Namespace=\"AWS/NetworkFirewall\" FirewallName=\"sample-firewallname\" Engine=\"Stateless\" MetricName=\"PassedPackets\"', 'Sum', 300)",
+              "label": "sample-prop-dim-availabilityzone sample-prop-metricname",
+              "id": "e1",
+              "region": "us-east-1"
+            }
+          ]
+        ],
+        "sparkline": true,
+        "view": "singleValue",
+        "region": "us-east-1",
+        "title": "Stateless Passed Packets",
+        "period": 300,
+        "stat": "Sum"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 12,
+      "x": 12,
+      "type": "metric",
+      "properties": {
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('Namespace=\"AWS/NetworkFirewall\" FirewallName=\"sample-firewallname\" Engine=\"Stateless\" MetricName=\"DroppedPackets\"', 'Sum', 300)",
+              "label": "sample-prop-dim-availabilityzone sample-prop-metricname",
+              "id": "e1",
+              "region": "us-east-1"
+            }
+          ]
+        ],
+        "sparkline": true,
+        "view": "singleValue",
+        "region": "us-east-1",
+        "title": "Stateless Dropped Packets - Rule Action",
+        "period": 300,
+        "stat": "Sum"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 12,
+      "x": 18,
+      "type": "metric",
+      "properties": {
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('Namespace=\"AWS/NetworkFirewall\" FirewallName=\"sample-firewallname\" Engine=\"Stateless\" MetricName=Other OR Invalid', 'Sum', 300)",
+              "label": "sample-prop-dim-availabilityzone sample-prop-metricname",
+              "id": "e1",
+              "region": "us-east-1"
+            }
+          ]
+        ],
+        "sparkline": true,
+        "view": "singleValue",
+        "region": "us-east-1",
+        "title": "Stateless Dropped Packets - Other",
+        "period": 300,
+        "stat": "Sum"
+      }
+    },
+    {
+      "height": 1,
+      "width": 24,
+      "y": 19,
+      "x": 0,
+      "type": "text",
+      "properties": {
+        "markdown": "## Stateful\n",
+        "background": "transparent"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 20,
+      "x": 0,
+      "type": "metric",
+      "properties": {
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('Namespace=\"AWS/NetworkFirewall\" FirewallName=\"sample-firewallname\" Engine=\"Stateful\"', 'Sum')",
+              "label": "",
+              "id": "e1",
+              "region": "us-east-1"
+            }
+          ]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 300,
+        "title": "Stateful Engine Metrics"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 20,
+      "x": 6,
+      "type": "metric",
+      "properties": {
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('Namespace=\"AWS/NetworkFirewall\" FirewallName=\"sample-firewallname\" Engine=\"Stateful\" MetricName=\"PassedPackets\"', 'Sum', 300)",
+              "label": "sample-prop-dim-availabilityzone sample-prop-metricname",
+              "id": "e1",
+              "region": "us-east-1"
+            }
+          ]
+        ],
+        "sparkline": true,
+        "view": "singleValue",
+        "region": "us-east-1",
+        "period": 300,
+        "stat": "Sum",
+        "title": "Stateful Passed Packets"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 20,
+      "x": 12,
+      "type": "metric",
+      "properties": {
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('Namespace=\"AWS/NetworkFirewall\" FirewallName=\"sample-firewallname\" Engine=\"Stateful\" MetricName=\"DroppedPackets\"', 'Sum', 300)",
+              "label": "sample-prop-dim-availabilityzone sample-prop-metricname",
+              "id": "e1",
+              "region": "us-east-1"
+            }
+          ]
+        ],
+        "sparkline": true,
+        "view": "singleValue",
+        "region": "us-east-1",
+        "period": 300,
+        "stat": "Sum",
+        "title": "Stateful Dropped Packets"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 20,
+      "x": 18,
+      "type": "metric",
+      "properties": {
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('Namespace=\"AWS/NetworkFirewall\" FirewallName=\"sample-firewallname\" Engine=\"Stateful\" MetricName=\"RejectedPackets\"', 'Sum', 300)",
+              "label": "sample-prop-dim-availabilityzone sample-prop-metricname",
+              "id": "e1",
+              "region": "us-east-1"
+            }
+          ]
+        ],
+        "sparkline": true,
+        "view": "singleValue",
+        "region": "us-east-1",
+        "period": 300,
+        "stat": "Sum",
+        "title": "Stateful Rejected Packets"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 27,
+      "x": 0,
+      "type": "metric",
+      "properties": {
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('Namespace=\"AWS/NetworkFirewall\" FirewallName=\"sample-firewallname\" MetricName=TLS', 'Sum', 300)",
+              "label": "sample-prop-dim-availabilityzone sample-prop-metricname",
+              "id": "e1",
+              "region": "us-east-1"
+            }
+          ]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 300,
+        "title": "TLS Inspection"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 27,
+      "x": 6,
+      "type": "metric",
+      "properties": {
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('Namespace=\"AWS/NetworkFirewall\" FirewallName=\"sample-firewallname\" MetricName=\"StreamExceptionPolicyPackets\"', 'Sum', 300)",
+              "label": "sample-prop-dim-availabilityzone sample-prop-metricname",
+              "id": "e1",
+              "region": "us-east-1"
+            }
+          ]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 300,
+        "title": "Stream Exception Policy Packets"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 27,
+      "x": 12,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-toplonglivedtcpflowsrule-rulename"
+        },
+        "stacked": false,
+        "view": "timeSeries",
+        "yAxis": {
+          "left": {
+            "showUnits": false
+          },
+          "right": {
+            "showUnits": false
+          }
+        },
+        "region": "us-east-1",
+        "title": "Top Long-Lived TCP Flows - Age > 350s",
+        "legend": {
+          "position": "right"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 27,
+      "x": 18,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-toptcpsynwithoutsynackrule-rulename"
+        },
+        "stacked": false,
+        "view": "timeSeries",
+        "yAxis": {
+          "left": {
+            "showUnits": false
+          },
+          "right": {
+            "showUnits": false
+          }
+        },
+        "region": "us-east-1",
+        "title": "Top TCP Flows - SYN Without SYN-ACK",
+        "legend": {
+          "position": "right"
+        }
+      }
+    },
+    {
+      "height": 1,
+      "width": 24,
+      "y": 34,
+      "x": 0,
+      "type": "text",
+      "properties": {
+        "markdown": "# Top Talkers\n",
+        "background": "transparent"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 35,
+      "x": 0,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "region": "us-east-1",
+        "stacked": false,
+        "timezone": "local",
+        "title": "Top Source IP by Packets",
+        "view": "timeSeries",
+        "legend": {
+          "position": "right"
+        },
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-topsourceipbypacketsrule-rulename"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 35,
+      "x": 6,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "region": "us-east-1",
+        "stacked": false,
+        "timezone": "local",
+        "title": "Top Source IP by Bytes",
+        "view": "timeSeries",
+        "legend": {
+          "position": "right"
+        },
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-topsourceipbybytesrule-rulename"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 35,
+      "x": 12,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "region": "us-east-1",
+        "stacked": false,
+        "timezone": "local",
+        "title": "Top Destination IP by Packets",
+        "view": "timeSeries",
+        "legend": {
+          "position": "right"
+        },
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-topdestinationipbypacketsrule-rulename"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 35,
+      "x": 18,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "region": "us-east-1",
+        "stacked": false,
+        "timezone": "local",
+        "title": "Top Destination IP by Bytes",
+        "view": "timeSeries",
+        "legend": {
+          "position": "right"
+        },
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-topdestinationipbybytesrule-rulename"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 12,
+      "y": 42,
+      "x": 0,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "region": "us-east-1",
+        "stacked": false,
+        "timezone": "local",
+        "title": "Top Source and Destination IP by Packets",
+        "view": "timeSeries",
+        "legend": {
+          "position": "right"
+        },
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-topsourceanddestinationipbypacketsrule-rulename"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 12,
+      "y": 42,
+      "x": 12,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-topsourceanddestinationipbybytesrule-rulename"
+        },
+        "stacked": false,
+        "view": "timeSeries",
+        "yAxis": {
+          "left": {
+            "showUnits": false
+          },
+          "right": {
+            "showUnits": false
+          }
+        },
+        "region": "us-east-1",
+        "title": "Top Source and Destination IP by Bytes",
+        "legend": {
+          "position": "right"
+        }
+      }
+    },
+    {
+      "height": 1,
+      "width": 24,
+      "y": 49,
+      "x": 0,
+      "type": "text",
+      "properties": {
+        "markdown": "# Top Protocols",
+        "background": "transparent"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 50,
+      "x": 0,
+      "type": "log",
+      "properties": {
+        "query": "SOURCE 'sample-firewallflowloggroupname' | stats count() as proto by event.proto\n| sort proto desc\n| limit 10",
+        "region": "us-east-1",
+        "stacked": false,
+        "title": "Top Protocols",
+        "view": "pie"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 50,
+      "x": 6,
+      "type": "log",
+      "properties": {
+        "query": "SOURCE 'sample-firewallflowloggroupname' | stats count() as app_proto by event.app_proto\n| sort app_proto desc\n| limit 10",
+        "region": "us-east-1",
+        "stacked": false,
+        "view": "pie",
+        "title": "Top Application Layer Protocols Detected"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 50,
+      "x": 12,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "region": "us-east-1",
+        "stacked": false,
+        "timezone": "local",
+        "title": "Top Source Port",
+        "view": "timeSeries",
+        "legend": {
+          "position": "right"
+        },
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-topsourceportsrule-rulename"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 50,
+      "x": 18,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "region": "us-east-1",
+        "stacked": false,
+        "timezone": "local",
+        "title": "Top Destination Port",
+        "view": "timeSeries",
+        "legend": {
+          "position": "right"
+        },
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-topdestinationportsrule-rulename"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 57,
+      "x": 0,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-toptcpflowsrule-rulename"
+        },
+        "stacked": false,
+        "view": "timeSeries",
+        "yAxis": {
+          "left": {
+            "showUnits": false
+          },
+          "right": {
+            "showUnits": false
+          }
+        },
+        "region": "us-east-1",
+        "title": "Top TCP Flows",
+        "legend": {
+          "position": "right"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 57,
+      "x": 6,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-toptcpflowsbypacketsrule-rulename"
+        },
+        "stacked": false,
+        "view": "timeSeries",
+        "yAxis": {
+          "left": {
+            "showUnits": false
+          },
+          "right": {
+            "showUnits": false
+          }
+        },
+        "region": "us-east-1",
+        "title": "Top TCP Flows by Packets",
+        "legend": {
+          "position": "right"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 57,
+      "x": 12,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-toptcpflowsbybytesrule-rulename"
+        },
+        "stacked": false,
+        "view": "timeSeries",
+        "yAxis": {
+          "left": {
+            "showUnits": false
+          },
+          "right": {
+            "showUnits": false
+          }
+        },
+        "region": "us-east-1",
+        "title": "Top TCP Flows by Bytes",
+        "legend": {
+          "position": "right"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 57,
+      "x": 18,
+      "type": "log",
+      "properties": {
+        "query": "SOURCE 'sample-firewallflowloggroupname' | stats count() as tcp_flags by event.tcp.tcp_flags\n| sort tcp_flags desc\n| limit 10",
+        "region": "us-east-1",
+        "title": "Top TCP Flags",
+        "view": "pie"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 64,
+      "x": 0,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "region": "us-east-1",
+        "stacked": false,
+        "timezone": "local",
+        "title": "Top UDP Flows",
+        "view": "timeSeries",
+        "legend": {
+          "position": "right"
+        },
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-topudpflowsrule-rulename"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 64,
+      "x": 6,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "region": "us-east-1",
+        "stacked": false,
+        "timezone": "local",
+        "title": "Top UDP Flows by Packets",
+        "view": "timeSeries",
+        "legend": {
+          "position": "right"
+        },
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-topudpflowsbypacketsrule-rulename"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 64,
+      "x": 12,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "region": "us-east-1",
+        "stacked": false,
+        "timezone": "local",
+        "title": "Top UDP Flows by Bytes",
+        "view": "timeSeries",
+        "legend": {
+          "position": "right"
+        },
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-topudpflowsbybytesrule-rulename"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 64,
+      "x": 18,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "region": "us-east-1",
+        "stacked": false,
+        "timezone": "local",
+        "title": "Top ICMP Flows",
+        "view": "timeSeries",
+        "legend": {
+          "position": "right"
+        },
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-topicmpflowsrule-rulename"
+        }
+      }
+    },
+    {
+      "height": 1,
+      "width": 24,
+      "y": 71,
+      "x": 0,
+      "type": "text",
+      "properties": {
+        "markdown": "# Alert Log Analysis",
+        "background": "transparent"
+      }
+    },
+    {
+      "height": 1,
+      "width": 24,
+      "y": 72,
+      "x": 0,
+      "type": "text",
+      "properties": {
+        "markdown": "## Rule Summary",
+        "background": "transparent"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 73,
+      "x": 0,
+      "type": "log",
+      "properties": {
+        "query": "SOURCE 'sample-firewallalertloggroupname' | stats count (*) as Count by event.alert.signature_id as SID, event.alert.action as Action, event.alert.signature as Message, event.proto as Proto\n| display SID, Action, Message, Proto, Count\n| filter event.alert.action = 'blocked'\n| sort Count desc\n| limit 10",
+        "region": "us-east-1",
+        "stacked": false,
+        "title": "Top Drop/Reject Rules",
+        "view": "table"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 73,
+      "x": 6,
+      "type": "log",
+      "properties": {
+        "query": "SOURCE 'sample-firewallalertloggroupname' | stats count (*) as Count by event.alert.signature_id as SID, event.alert.action as Action, event.alert.signature as Message, event.proto as Proto\n| display SID, Action, Message, Proto, Count\n| filter event.alert.action != 'blocked'\n| sort Count desc\n| limit 10",
+        "region": "us-east-1",
+        "stacked": false,
+        "title": "Top Alert Rules",
+        "view": "table"
+      }
+    },
+    {
+      "height": 7,
+      "width": 12,
+      "y": 73,
+      "x": 12,
+      "type": "log",
+      "properties": {
+        "query": "SOURCE 'sample-firewallalertloggroupname' | fields event.timestamp as Time, event.alert.signature_id as SID, event.alert.signature as Message, event.proto as Proto, event.src_ip as Src_IP, event.src_port as Src_Port, event.dest_ip as Dest_IP, event.dest_port as Dest_Port\n| sort event.timestamp desc\n| limit 10",
+        "region": "us-east-1",
+        "stacked": false,
+        "title": "Recent Alert Log Events",
+        "view": "table"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 80,
+      "x": 0,
+      "type": "log",
+      "properties": {
+        "query": "SOURCE 'sample-firewallalertloggroupname' | stats count() as blocked_src_ip by event.src_ip as src_ip\n| filter event.alert.action = 'blocked'\n| sort blocked_src_ip desc\n| limit 10",
+        "region": "us-east-1",
+        "title": "Top Blocked Source IPs",
+        "view": "pie"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 80,
+      "x": 6,
+      "type": "log",
+      "properties": {
+        "query": "SOURCE 'sample-firewallalertloggroupname' | stats count() as blocked_dest_ip by event.dest_ip as dest_ip\n| filter event.alert.action = 'blocked'\n| sort blocked_dest_ip desc\n| limit 10",
+        "region": "us-east-1",
+        "title": "Top Blocked Destination IPs",
+        "view": "pie"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 80,
+      "x": 12,
+      "type": "log",
+      "properties": {
+        "query": "SOURCE 'sample-firewallalertloggroupname' | stats count() as blocked_dest_port by event.dest_port as dest_port\n| filter event.alert.action = 'blocked'\n| sort blocked_dest_port desc\n| limit 10",
+        "region": "us-east-1",
+        "stacked": false,
+        "title": "Top Blocked Destination Ports",
+        "view": "pie"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 80,
+      "x": 18,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "region": "us-east-1",
+        "stacked": false,
+        "timezone": "local",
+        "title": "Top Blocked Remote Access Ports - Telnet, SSH, RDP",
+        "view": "timeSeries",
+        "legend": {
+          "position": "right"
+        },
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-topblockedremoteaccessportsrule-rulename"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 12,
+      "y": 87,
+      "x": 0,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "region": "us-east-1",
+        "stacked": false,
+        "timezone": "local",
+        "title": "Top Blocked TCP Flows",
+        "view": "timeSeries",
+        "legend": {
+          "position": "right"
+        },
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-topblockedtcpflowsrule-rulename"
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "height": 7,
+      "width": 12,
+      "y": 87,
+      "x": 12,
+      "properties": {
+        "period": 60,
+        "region": "us-east-1",
+        "stacked": false,
+        "timezone": "local",
+        "title": "Top Blocked UDP Flows",
+        "view": "timeSeries",
+        "legend": {
+          "position": "right"
+        },
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-topblockedudpflowsrule-rulename"
+        }
+      }
+    },
+    {
+      "height": 1,
+      "width": 24,
+      "y": 94,
+      "x": 0,
+      "type": "text",
+      "properties": {
+        "markdown": "## HTTP & TLS",
+        "background": "transparent"
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 95,
+      "x": 0,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "region": "us-east-1",
+        "stacked": false,
+        "timezone": "local",
+        "title": "Top HTTP Host Header",
+        "view": "timeSeries",
+        "legend": {
+          "position": "right"
+        },
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-tophttphostheaderrule-rulename"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 95,
+      "x": 6,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-topblockedhttphostheaderrule-rulename"
+        },
+        "stacked": false,
+        "view": "timeSeries",
+        "yAxis": {
+          "left": {
+            "showUnits": false
+          },
+          "right": {
+            "showUnits": false
+          }
+        },
+        "region": "us-east-1",
+        "title": "Top Blocked HTTP Host Header",
+        "legend": {
+          "position": "right"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 95,
+      "x": 12,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "region": "us-east-1",
+        "stacked": false,
+        "timezone": "local",
+        "title": "Top HTTP URI Paths",
+        "view": "timeSeries",
+        "legend": {
+          "position": "right"
+        },
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-tophttpuripathsrule-rulename"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 95,
+      "x": 18,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "region": "us-east-1",
+        "stacked": false,
+        "timezone": "local",
+        "title": "Top HTTP User-Agents",
+        "view": "timeSeries",
+        "legend": {
+          "position": "right"
+        },
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-tophttpuseragentsrule-rulename"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 102,
+      "x": 0,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "region": "us-east-1",
+        "stacked": false,
+        "timezone": "local",
+        "title": "Top TLS SNI",
+        "view": "timeSeries",
+        "legend": {
+          "position": "right"
+        },
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-toptlssnirule-rulename"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 6,
+      "y": 102,
+      "x": 6,
+      "type": "metric",
+      "properties": {
+        "period": 60,
+        "insightRule": {
+          "maxContributorCount": 10,
+          "orderBy": "Sum",
+          "ruleName": "sample-topblockedtlssnirule-rulename"
+        },
+        "stacked": false,
+        "view": "timeSeries",
+        "yAxis": {
+          "left": {
+            "showUnits": false
+          },
+          "right": {
+            "showUnits": false
+          }
+        },
+        "region": "us-east-1",
+        "title": "Top Blocked TLS SNI",
+        "legend": {
+          "position": "right"
+        }
+      }
+    },
+    {
+      "height": 7,
+      "width": 12,
+      "y": 102,
+      "x": 12,
+      "type": "log",
+      "properties": {
+        "query": "SOURCE 'sample-firewallalertloggroupname' | stats count(*) as Count by event.src_ip as Source_IP, event.dest_ip as Dest_IP, event.app_proto as App_Proto, event.tls.sni as SNI, event.http.hostname as Hostname\n| filter event.tls.sni like \"s3\" or event.http.hostname like \"s3\" or event.tls.sni like \"dynamodb\" or event.http.hostname like \"dynamodb\" or event.tls.sni like \"backup\" or event.http.hostname like \"backup\"\n| display Source_IP, Dest_IP, App_Proto, SNI, Hostname, Count\n| sort Count desc\n| limit 10",
+        "region": "us-east-1",
+        "title": "Top PrivateLink Endpoint Candidates (S3, DynamoDB, & Backup)",
+        "view": "table"
+      }
+    }
+  ]
+}
